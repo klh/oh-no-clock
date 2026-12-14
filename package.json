@@ -1,0 +1,8 @@
+{
+  "name": "oh-no-clock",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test-shuffle.mjs"
+  }
+}
