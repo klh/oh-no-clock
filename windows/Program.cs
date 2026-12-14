@@ -40,7 +40,7 @@ class Program {
                 Report("Timeout");app.Shutdown(2);
             }catch(Exception ex){Report(ex.ToString());app.Shutdown(3);}
         };
-        if(smoke){app.Run();return;}
+        if(smoke){Environment.ExitCode=app.Run();return;}
         if(mode.StartsWith("/p")) {
             if(!long.TryParse(args.Length>1?args[1]:mode.Substring(2).TrimStart(':'),out long id)) return;
             var parent=new IntPtr(id);
@@ -92,17 +92,24 @@ class Program {
         var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
         Film selected=null;
         var watch=new System.Diagnostics.Stopwatch();
-        int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1, hour=-1;
+        int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1;
+        var random=new Random();
+        var remaining=new System.Collections.Generic.List<Film>();
+        string signature=null;
         bool playing=false, ready=false;
         void Count() {
             var now=DateTime.Now;
             var items=Library.Current;
-            var regular=items.Where(f=>!f.hourly).ToArray();
-            index=smoke?0:cycle%regular.Length;
-            selected=regular[index];
-            if(!smoke && now.Minute==0 && now.Hour!=hour && now.Second<15)
-                selected=items.FirstOrDefault(f=>f.hourly)??selected;
-            hour=now.Hour;
+            string key=string.Join(",",items.Select(f=>f.sha256));
+            if(remaining.Count==0 || key!=signature){
+                signature=key;
+                remaining=items.ToList();
+            }
+            var pool=remaining.Where(f=>f.scene!=selected?.scene).ToList();
+            if(pool.Count==0)pool=remaining;
+            selected=smoke?items[0]:pool[random.Next(pool.Count)];
+            remaining.Remove(selected);
+            index=cycle;
             last=-1;
             ready=playing=false;
             layer.Visibility=Visibility.Visible;
@@ -114,21 +121,17 @@ class Program {
             watch.Restart();
         }
         video.MediaOpened+=(s,e)=>{ready=true;Report("Opened "+video.NaturalVideoWidth+"x"+video.NaturalVideoHeight);};
-        video.MediaEnded+=(s,e)=>{if(playing){cycle++;Count();}};
+        video.MediaEnded+=(s,e)=>{
+            if(!playing)return;
+            bool valid=video.NaturalVideoWidth>0 && video.Position.TotalSeconds>=selected.seconds-0.15;
+            Report("Played through "+video.Position.TotalSeconds);
+            cycle++; Count();
+            Report("Clock resumed "+text.Text);
+            if(smoke)Application.Current.Shutdown(valid?0:5);
+        };
         video.MediaFailed+=(s,e)=>{Report(e.ErrorException.ToString());if(smoke) Application.Current.Shutdown(4);ready=playing=false;layer.Visibility=Visibility.Visible;};
         timer.Tick+=(s,e)=>{
-            if(playing) {
-                if(video.Position.TotalSeconds>=selected.seconds) {
-                    if(smoke && video.NaturalVideoWidth>0) {
-                        Report("Played through "+video.Position.TotalSeconds);
-                        video.Pause();cycle++;Count();
-                        Report("Clock resumed "+text.Text);
-                        Application.Current.Shutdown(0);return;
-                    }
-                    video.Pause(); cycle++; Count();
-                }
-                return;
-            }
+            if(playing)return;
             var now=DateTime.Now;
             int part=(int)watch.Elapsed.TotalSeconds;
             if(part>=5 && ready) {

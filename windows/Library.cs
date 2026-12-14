@@ -10,8 +10,8 @@ using System.Web.Script.Serialization;
 sealed class Film {
     public string id { get; set; }
     public string sha256 { get; set; }
-    public int seconds { get; set; }
-    public bool hourly { get; set; }
+    public double seconds { get; set; }
+    public string scene { get; set; }
     public string FilePath => Path.Combine(Library.Root,sha256+".mp4");
 }
 static class Library {
@@ -25,8 +25,8 @@ static class Library {
     static Film[] Parse(string json) {
         if(json.Length>65536)throw new InvalidDataException();
         var rows=new JavaScriptSerializer().Deserialize<Film[]>(json);
-        if(rows.Length>100 || !rows.Any(f=>!f.hourly) || rows.Any(f=>!Regex.IsMatch(f.id,@"\A[a-z0-9][a-z0-9_-]{0,47}\z") ||
-            !Regex.IsMatch(f.sha256,@"\A[a-f0-9]{64}\z") || f.seconds<2 || f.seconds>5))throw new InvalidDataException();
+        if(rows.Length>100 || rows.Length==0 || rows.Any(f=>!Regex.IsMatch(f.id,@"\A[a-z0-9][a-z0-9_-]{0,47}\z") ||
+            !Regex.IsMatch(f.sha256,@"\A[a-f0-9]{64}\z") || !(f.seconds>=5 && f.seconds<=30)))throw new InvalidDataException();
         return rows;
     }
     static string Hash(Stream stream) {
