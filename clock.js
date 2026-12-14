@@ -148,6 +148,11 @@ active()
 if(location.hash==='#screensavers') $('#screensavers').showModal()
 const shareUrl=document.querySelector('link[rel=canonical]').href
 let notice
+function notifyCopy(text){
+  $('output').textContent=text
+  clearTimeout(notice)
+  notice=setTimeout(()=>$('output').textContent='',2400)
+}
 $('#share').onclick=async()=>{
   if(navigator.share){
     try {return await navigator.share({title:'Oh No Clock',url:shareUrl})}
@@ -155,9 +160,7 @@ $('#share').onclick=async()=>{
   }
   try {
     await navigator.clipboard.writeText(shareUrl)
-    $('output').textContent='Link copied'
-    clearTimeout(notice)
-    notice=setTimeout(()=>$('output').textContent='',2400)
+    notifyCopy('Link copied')
   } catch {prompt('Copy this link',shareUrl)}
 }
 
@@ -170,18 +173,26 @@ function renderSnippet(){
 }
 format.onchange=renderSnippet
 snippet.onclick=()=>snippet.select()
-$('#copy-code').onclick=async()=>{
+async function copyEmbed(){
+  const dialog=$('#embed-dialog')
   try{
     await navigator.clipboard.writeText(snippet.value)
-    statusText.textContent='Copied'
+    if(dialog.open)statusText.textContent='Copied'
+    else notifyCopy('Embed code copied')
   }catch{
+    if(!dialog.open)dialog.showModal()
     snippet.focus()
     snippet.select()
     statusText.textContent='Copy the selected HTML'
   }
 }
+$('#copy-code').onclick=copyEmbed
 $('#embed').onclick=()=>{
+  format.value='landscape'
+  renderSnippet()
+  return copyEmbed()
+}
+if(!saver && location.hash==='#embed'){
   renderSnippet()
   $('#embed-dialog').showModal()
 }
-if(!saver && location.hash==='#embed')$('#embed').click()
