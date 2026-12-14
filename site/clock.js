@@ -20,6 +20,7 @@ async function count(){
   const now=new Date()
   firstSecond=Math.floor(+now/1000)
   selected=shuffle.draw(films)
+  video.dataset.scene=selected.scene
   index=cycle
   tick()
   if(objectURL) URL.revokeObjectURL(objectURL)
