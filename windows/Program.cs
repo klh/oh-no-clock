@@ -1,0 +1,126 @@
+using System;
+using System.IO;
+using System.Reflection;
+using System.Runtime.InteropServices;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Interop;
+using System.Windows.Media;
+using System.Windows.Threading;
+using Forms = System.Windows.Forms;
+
+class Program {
+    [StructLayout(LayoutKind.Sequential)]
+    struct Bounds { public int Left,Top,Right,Bottom; }
+    [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h, out Bounds r);
+    static HwndSource preview;
+    static readonly string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+        "OhNoClock", typeof(Program).Assembly.ManifestModule.ModuleVersionId.ToString());
+
+    [STAThread] static void Main(string[] args) {
+        var mode = args.Length==0 ? "/s" : args[0].ToLowerInvariant();
+        if(mode.StartsWith("/c")) {
+            MessageBox.Show("Oh No Clock uses local time and plays silently. No configuration is needed.");
+            return;
+        }
+        var app = new Application();
+        Directory.CreateDirectory(folder);
+        foreach(var name in typeof(Program).Assembly.GetManifestResourceNames()) {
+            if(!name.EndsWith(".mp4")) continue;
+            var path = Path.Combine(folder,name);
+            using(var src=typeof(Program).Assembly.GetManifestResourceStream(name)) {
+                if(File.Exists(path) && new FileInfo(path).Length==src.Length) continue;
+                using(var output=File.Create(path)) src.CopyTo(output);
+            }
+        }
+        if(mode.StartsWith("/p")) {
+            if(!long.TryParse(args.Length>1?args[1]:mode.Substring(2).TrimStart(':'),out long id)) return;
+            var parent=new IntPtr(id);
+            if(!GetClientRect(parent,out Bounds r)) return;
+            preview=new HwndSource(new HwndSourceParameters("Oh No Clock",r.Right,r.Bottom){
+                ParentWindow=parent, WindowStyle=0x50000000 });
+            preview.RootVisual=Stage();
+            preview.Disposed+=(s,e)=>app.Shutdown();
+        } else {
+            var origin=Forms.Cursor.Position;
+            foreach(var screen in Forms.Screen.AllScreens) {
+                var rect=screen.Bounds;
+                var w=new Window { WindowStyle=WindowStyle.None, ShowInTaskbar=false, Topmost=true,
+                    ResizeMode=ResizeMode.NoResize, Cursor=System.Windows.Input.Cursors.None,
+                    Background=Brushes.Black, Content=Stage() };
+                w.SourceInitialized+=(s,e)=>{
+                    var matrix=PresentationSource.FromVisual(w).CompositionTarget.TransformFromDevice;
+                    w.Left=rect.X*matrix.M11; w.Top=rect.Y*matrix.M22;
+                    w.Width=rect.Width*matrix.M11; w.Height=rect.Height*matrix.M22;
+                };
+                w.KeyDown+=(s,e)=>app.Shutdown();
+                w.MouseDown+=(s,e)=>app.Shutdown();
+                w.MouseMove+=(s,e)=>{
+                    var p=Forms.Cursor.Position;
+                    if(Math.Abs(p.X-origin.X)+Math.Abs(p.Y-origin.Y)>6) app.Shutdown();
+                };
+                w.Show();
+            }
+        }
+        app.Run();
+    }
+
+    static Grid Stage() {
+        var video=new MediaElement {LoadedBehavior=MediaState.Manual, IsMuted=true, Stretch=Stretch.UniformToFill};
+        var text=new TextBlock {FontFamily=new FontFamily("Arial"),FontSize=180,FontWeight=FontWeights.Bold};
+        var panel=new Grid();
+        var face=new Grid();
+        face.Children.Add(panel);
+        face.Children.Add(new Viewbox {Child=text,Width=870});
+        var clock=new Viewbox {Child=new Grid {Width=1000,Height=500}};
+        ((Grid)clock.Child).Children.Add(face);
+        var layer=new Grid();
+        layer.Children.Add(clock);
+        var root=new Grid {Background=Brushes.Black,ClipToBounds=true};
+        root.Children.Add(video);
+        root.Children.Add(layer);
+        var inks=new[]{Color.FromRgb(245,50,28),Color.FromRgb(25,73,237),Color.FromRgb(213,32,54)};
+        var white=new SolidColorBrush(Color.FromRgb(255,253,246));
+        var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
+        int loaded=-1,last=-1;
+        bool playing=false, ready=false;
+        video.MediaOpened+=(s,e)=>ready=true;
+        video.MediaFailed+=(s,e)=>{ready=false;layer.Visibility=Visibility.Visible;};
+        timer.Tick+=(s,e)=>{
+            var now=DateTime.Now;
+            int part=now.Second%10, cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10);
+            int index=now.Minute==0 && now.Second<10?6:cycle%6;
+            if(index!=loaded) {
+                loaded=index; ready=playing=false;
+                layer.Visibility=Visibility.Visible;
+                video.Source=new Uri(Path.Combine(folder,index+".mp4"));
+                video.Play(); video.Pause();
+            }
+            if(part>=5 && ready && !playing) {
+                playing=true;
+                video.Position=TimeSpan.FromMilliseconds((part-5)*1000+now.Millisecond);
+                video.Play();
+                layer.Visibility=Visibility.Hidden;
+            }
+            if(last!=now.Second) {
+                last=now.Second;
+                var ink=new SolidColorBrush(inks[index%3]);
+                text.Text=now.ToString("HH':'mm':'ss");
+                text.Foreground=part%2==0?white:ink;
+                panel.Background=part%2==0?ink:white;
+                layer.Background=panel.Background;
+            }
+            double p=part==0?1:1-Math.Pow(1-Math.Min(1,now.Millisecond/245.0),3);
+            double width=root.ActualWidth,height=root.ActualHeight;
+            int direction=(part+3+2*(cycle%2))%4;
+            panel.Background=null;
+            root.Background=text.Foreground;
+            layer.Clip=new RectangleGeometry(new Rect(direction==2?width*(1-p):0,direction==1?height*(1-p):0,
+                direction%2==0?width*p:width,direction%2==0?height:height*p));
+            video.Visibility=playing?Visibility.Visible:Visibility.Hidden;
+        };
+        root.Loaded+=(s,e)=>timer.Start();
+        root.Unloaded+=(s,e)=>{timer.Stop();video.Close();};
+        return root;
+    }
+}
