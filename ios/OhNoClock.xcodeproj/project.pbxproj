@@ -1,0 +1,582 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0D22741EC13976E75A3D6605 /* ClockApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11ACF517290F9A1DAC36A872 /* ClockApp.swift */; };
+		1A928F15B40E558705EB34FF /* Face.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F6C6B0F7B7127FCFA8DC51 /* Face.swift */; };
+		24D5278C2E4F0B1C2CAB2C1C /* films in Resources */ = {isa = PBXBuildFile; fileRef = 15C91D91DD5F188B0B909104 /* films */; };
+		9E16A001AC525F3855F55380 /* films.json in Resources */ = {isa = PBXBuildFile; fileRef = 3E7C7B5113F78531F101C231 /* films.json */; };
+		A0F442B48CA1A4C0531D42B8 /* ClockWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B55A09B25B5DE60E80517910 /* ClockWidget.swift */; };
+		A1ADF5136E29E3601AB55493 /* ClockWidget.appex in Embed App Extensions */ = {isa = PBXBuildFile; fileRef = 1ED1E795E2B7D1552CE7D934 /* ClockWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B4B453DEE97A71ECBE7704EE /* shore.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 70573B0133AF4D97AC1F9EC5 /* shore.m4a */; };
+		B52C057FF8A9DBD8B6D82E22 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C17321DCFDD3ED6D2D0F46EF /* Assets.xcassets */; };
+		C1F5A6B7064DF4495CE53687 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FED08FC057AA998B2B6BB040 /* Foundation.framework */; };
+		C8907B4C7AE481FD832E1EC1 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FED08FC057AA998B2B6BB040 /* Foundation.framework */; };
+		D05502E5743711F028504A16 /* ClockUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD2259E06A26D98ABF2452DC /* ClockUITests.swift */; };
+		E2AFFAF9F205F0EC965E8BD1 /* Face.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70F6C6B0F7B7127FCFA8DC51 /* Face.swift */; };
+		E94072315BBBB469109F2E57 /* Frames in Resources */ = {isa = PBXBuildFile; fileRef = C08AD88FAB96498383A61DF1 /* Frames */; };
+		EA2D68382F06FCA39322939B /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FED08FC057AA998B2B6BB040 /* Foundation.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		15262F81FBF1DC8420478212 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A8AAF454AC02AC7EA596449 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CB82C8104B5568B11E48CC9A;
+			remoteInfo = ClockWidget;
+		};
+		3E268467EB94D4D3A043BDD5 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 3A8AAF454AC02AC7EA596449 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = EAE435D33EBDBEE6DD2D21E5;
+			remoteInfo = OhNoClock;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		EDBF688261DAE5EC8702078F /* Embed App Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A1ADF5136E29E3601AB55493 /* ClockWidget.appex in Embed App Extensions */,
+			);
+			name = "Embed App Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		11ACF517290F9A1DAC36A872 /* ClockApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClockApp.swift; path = OhNoClock/ClockApp.swift; sourceTree = "<group>"; };
+		15C91D91DD5F188B0B909104 /* films */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = films; path = ../site/films; sourceTree = "<group>"; };
+		1ED1E795E2B7D1552CE7D934 /* ClockWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClockWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		3E7C7B5113F78531F101C231 /* films.json */ = {isa = PBXFileReference; includeInIndex = 1; name = films.json; path = ../site/films.json; sourceTree = "<group>"; };
+		66AE4E7FF0F5C3365AA59149 /* OhNoClock.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = OhNoClock.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		70573B0133AF4D97AC1F9EC5 /* shore.m4a */ = {isa = PBXFileReference; includeInIndex = 1; name = shore.m4a; path = ../site/shore.m4a; sourceTree = "<group>"; };
+		70F6C6B0F7B7127FCFA8DC51 /* Face.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = Face.swift; path = Shared/Face.swift; sourceTree = "<group>"; };
+		9AE97B05699ECE400B05FC93 /* ClockUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClockUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B55A09B25B5DE60E80517910 /* ClockWidget.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClockWidget.swift; path = Widget/ClockWidget.swift; sourceTree = "<group>"; };
+		BD2259E06A26D98ABF2452DC /* ClockUITests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClockUITests.swift; path = Tests/ClockUITests.swift; sourceTree = "<group>"; };
+		C08AD88FAB96498383A61DF1 /* Frames */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder; name = Frames; path = Widget/Frames; sourceTree = "<group>"; };
+		C17321DCFDD3ED6D2D0F46EF /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = OhNoClock/Assets.xcassets; sourceTree = "<group>"; };
+		FED08FC057AA998B2B6BB040 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS26.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		90FD272B586F973CC6012905 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				EA2D68382F06FCA39322939B /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A50DF4560DF7EF706FF1C01D /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C8907B4C7AE481FD832E1EC1 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EFC335A72B2E632125B4CFF8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1F5A6B7064DF4495CE53687 /* Foundation.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		637BCD580AFF9184C380BAE4 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				66AE4E7FF0F5C3365AA59149 /* OhNoClock.app */,
+				1ED1E795E2B7D1552CE7D934 /* ClockWidget.appex */,
+				9AE97B05699ECE400B05FC93 /* ClockUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6C3B25E46B4712F4A27E30F2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C755E0E9E9EC97AA46AD96F3 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C755E0E9E9EC97AA46AD96F3 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				FED08FC057AA998B2B6BB040 /* Foundation.framework */,
+			);
+			name = iOS;
+			sourceTree = "<group>";
+		};
+		E7EFF841D559F89489ED4AF6 = {
+			isa = PBXGroup;
+			children = (
+				637BCD580AFF9184C380BAE4 /* Products */,
+				6C3B25E46B4712F4A27E30F2 /* Frameworks */,
+				11ACF517290F9A1DAC36A872 /* ClockApp.swift */,
+				C17321DCFDD3ED6D2D0F46EF /* Assets.xcassets */,
+				15C91D91DD5F188B0B909104 /* films */,
+				3E7C7B5113F78531F101C231 /* films.json */,
+				70573B0133AF4D97AC1F9EC5 /* shore.m4a */,
+				B55A09B25B5DE60E80517910 /* ClockWidget.swift */,
+				C08AD88FAB96498383A61DF1 /* Frames */,
+				70F6C6B0F7B7127FCFA8DC51 /* Face.swift */,
+				BD2259E06A26D98ABF2452DC /* ClockUITests.swift */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		30624F6DAC3705160918E344 /* ClockUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 05BD6B61171398F3FB83D407 /* Build configuration list for PBXNativeTarget "ClockUITests" */;
+			buildPhases = (
+				3C44895342223691FDBAD304 /* Sources */,
+				90FD272B586F973CC6012905 /* Frameworks */,
+				68F2C33467534DBA54701154 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				6FA268682FCE4545D3052474 /* PBXTargetDependency */,
+			);
+			name = ClockUITests;
+			productName = ClockUITests;
+			productReference = 9AE97B05699ECE400B05FC93 /* ClockUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		CB82C8104B5568B11E48CC9A /* ClockWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5529A89CBE6172569556A59D /* Build configuration list for PBXNativeTarget "ClockWidget" */;
+			buildPhases = (
+				EF298375F0A988A6B5A69495 /* Sources */,
+				A50DF4560DF7EF706FF1C01D /* Frameworks */,
+				AB0380EB97DDBBB1653B7553 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ClockWidget;
+			productName = ClockWidget;
+			productReference = 1ED1E795E2B7D1552CE7D934 /* ClockWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		EAE435D33EBDBEE6DD2D21E5 /* OhNoClock */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 277596DC1DF49C4F4A1D010D /* Build configuration list for PBXNativeTarget "OhNoClock" */;
+			buildPhases = (
+				6D13EA8EC0EE796E7054E023 /* Sources */,
+				EFC335A72B2E632125B4CFF8 /* Frameworks */,
+				7920F70FA197953826248A2B /* Resources */,
+				EDBF688261DAE5EC8702078F /* Embed App Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1563FFDB2DAC0F430D4C0B14 /* PBXTargetDependency */,
+			);
+			name = OhNoClock;
+			productName = OhNoClock;
+			productReference = 66AE4E7FF0F5C3365AA59149 /* OhNoClock.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		3A8AAF454AC02AC7EA596449 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 57CF7A3DCAA3280DFA12E4A6 /* Build configuration list for PBXProject "OhNoClock" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = E7EFF841D559F89489ED4AF6;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 100;
+			productRefGroup = 637BCD580AFF9184C380BAE4 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EAE435D33EBDBEE6DD2D21E5 /* OhNoClock */,
+				CB82C8104B5568B11E48CC9A /* ClockWidget */,
+				30624F6DAC3705160918E344 /* ClockUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		68F2C33467534DBA54701154 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7920F70FA197953826248A2B /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B52C057FF8A9DBD8B6D82E22 /* Assets.xcassets in Resources */,
+				24D5278C2E4F0B1C2CAB2C1C /* films in Resources */,
+				9E16A001AC525F3855F55380 /* films.json in Resources */,
+				B4B453DEE97A71ECBE7704EE /* shore.m4a in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AB0380EB97DDBBB1653B7553 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E94072315BBBB469109F2E57 /* Frames in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		3C44895342223691FDBAD304 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D05502E5743711F028504A16 /* ClockUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6D13EA8EC0EE796E7054E023 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0D22741EC13976E75A3D6605 /* ClockApp.swift in Sources */,
+				1A928F15B40E558705EB34FF /* Face.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EF298375F0A988A6B5A69495 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A0F442B48CA1A4C0531D42B8 /* ClockWidget.swift in Sources */,
+				E2AFFAF9F205F0EC965E8BD1 /* Face.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		1563FFDB2DAC0F430D4C0B14 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ClockWidget;
+			target = CB82C8104B5568B11E48CC9A /* ClockWidget */;
+			targetProxy = 15262F81FBF1DC8420478212 /* PBXContainerItemProxy */;
+		};
+		6FA268682FCE4545D3052474 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = OhNoClock;
+			target = EAE435D33EBDBEE6DD2D21E5 /* OhNoClock */;
+			targetProxy = 3E268467EB94D4D3A043BDD5 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0C625AD81905DA70058B9FD8 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				INFOPLIST_FILE = OhNoClock/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		58441DCA1468DFFDF7373A59 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock.tests;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OhNoClock;
+			};
+			name = Debug;
+		};
+		60ACD07FCA64F6A4AD431E0C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		9F10775375966C1B9F5B0E8D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock.tests;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = OhNoClock;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ACFBF94517AF5E1BAFC0788A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		E1118C50E9123DFA54328FBB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		E343E019805EB30DDA9D4D8F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				INFOPLIST_FILE = OhNoClock/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		ED5568B47108A1FA653569B6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CLANG_ENABLE_OBJC_WEAK = NO;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = X6L9KR57XX;
+				INFOPLIST_FILE = Widget/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = dk.threads.ohnoclock.widget;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		05BD6B61171398F3FB83D407 /* Build configuration list for PBXNativeTarget "ClockUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9F10775375966C1B9F5B0E8D /* Release */,
+				58441DCA1468DFFDF7373A59 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		277596DC1DF49C4F4A1D010D /* Build configuration list for PBXNativeTarget "OhNoClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E343E019805EB30DDA9D4D8F /* Release */,
+				0C625AD81905DA70058B9FD8 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		5529A89CBE6172569556A59D /* Build configuration list for PBXNativeTarget "ClockWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E1118C50E9123DFA54328FBB /* Release */,
+				ED5568B47108A1FA653569B6 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		57CF7A3DCAA3280DFA12E4A6 /* Build configuration list for PBXProject "OhNoClock" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				60ACD07FCA64F6A4AD431E0C /* Debug */,
+				ACFBF94517AF5E1BAFC0788A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 3A8AAF454AC02AC7EA596449 /* Project object */;
+}
