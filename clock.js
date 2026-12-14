@@ -28,13 +28,12 @@ function currentColour(now){
 let historyStore
 try{if(!saver)historyStore=window.localStorage}catch{}
 const shuffle=createShuffle(historyStore)
-const hourHand=$('#hour-hand'), minuteHand=$('#minute-hand'), secondHand=$('#second-hand')
+const hourHand=$('#hour-hand'), minuteHand=$('#minute-hand')
 function setHands(now){
   const seconds=now.getSeconds(), minutes=now.getMinutes()+seconds/60
   const hours=now.getHours()%12+minutes/60
-  hourHand.setAttribute('transform','rotate('+hours*30+' 16 16)')
-  minuteHand.setAttribute('transform','rotate('+minutes*6+' 16 16)')
-  secondHand.setAttribute('transform','rotate('+seconds*6+' 16 16)')
+  hourHand.setAttribute('transform','rotate('+hours*30+' 20 20)')
+  minuteHand.setAttribute('transform','rotate('+minutes*6+' 20 20)')
 }
 const faces=[face], wipes=[$('#wipe')]
 let mirrorFrame
