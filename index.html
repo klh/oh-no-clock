@@ -14,13 +14,20 @@
 <meta property="og:image:alt" content="Oh No Clock and three dancers in black against a pale sky">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://oh-ai.com/oh-no-clock/share.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="clock.css?v=26">
+<link rel="icon" href="mark.svg?v=27"><link rel="stylesheet" href="clock.css?v=27">
 </head><body>
 <video muted playsinline webkit-playsinline disablepictureinpicture preload="auto" aria-label="Contemporary dance film"></video>
 <main><div id="wipe"></div><time></time></main>
 <button id="play-film" hidden>Tap to start</button>
 <header>
-<h1><span class="mark"></span>OH NO CLOCK</h1>
+<h1><svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+  <circle cx="16" cy="16" r="14.5" stroke-width="2.4"/>
+  <path d="M16 3v2 M29 16h-2 M16 29v-2 M3 16h2" stroke-width="2"/>
+  <path id="hour-hand" d="M16 16V9" stroke-width="3"/>
+  <path id="minute-hand" d="M16 16V6" stroke-width="2.2"/>
+  <path id="second-hand" d="M16 19V4" stroke-width="1.15"/>
+  <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none"/>
+</svg>OH NO CLOCK</h1>
 <button id="sound" aria-pressed="false" title="Ambient shore sound"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-10v4"/></svg><span>Sound off</span></button>
 <button id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg><span>Share</span></button>
 <button id="embed" aria-label="Copy embed code" title="Copy embed code"><svg viewBox="0 0 24 24"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg><span>Embed</span></button>
@@ -54,5 +61,5 @@
 <button id="copy-code">Copy HTML</button>
 <span id="copy-status" role="status"></span>
 </dialog>
-<audio loop preload="none" src="shore.m4a"></audio><script src="catalogue.js?v=26"></script><script src="library.js?v=15"></script><script src="shuffle.js?v=22"></script><script src="clock.js?v=25"></script>
+<audio loop preload="none" src="shore.m4a"></audio><script src="catalogue.js?v=26"></script><script src="library.js?v=15"></script><script src="shuffle.js?v=22"></script><script src="clock.js?v=27"></script>
 </body></html>

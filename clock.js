@@ -28,6 +28,14 @@ function currentColour(now){
 let historyStore
 try{if(!saver)historyStore=window.localStorage}catch{}
 const shuffle=createShuffle(historyStore)
+const hourHand=$('#hour-hand'), minuteHand=$('#minute-hand'), secondHand=$('#second-hand')
+function setHands(now){
+  const seconds=now.getSeconds(), minutes=now.getMinutes()+seconds/60
+  const hours=now.getHours()%12+minutes/60
+  hourHand.setAttribute('transform','rotate('+hours*30+' 16 16)')
+  minuteHand.setAttribute('transform','rotate('+minutes*6+' 16 16)')
+  secondHand.setAttribute('transform','rotate('+seconds*6+' 16 16)')
+}
 const faces=[face], wipes=[$('#wipe')]
 let mirrorFrame
 if(embedMode==='pair'){
@@ -137,6 +145,7 @@ function tick(){
     const accent=currentColour(epoch*1000)
     const part=Math.max(0,epoch-firstSecond)
     previous=epoch
+    if(!saver)setHands(now)
     const inverted=epoch%2===1
     const bg=inverted?paper:accent, fg=inverted?accent:paper
     theme.content=bg
