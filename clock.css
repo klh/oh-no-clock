@@ -28,7 +28,7 @@ form{float:right}form button{font-size:32px}
 h2{font-size:30px;letter-spacing:-.05em;margin:0}
 a{display:block;color:#ce2310;font-weight:bold;margin-top:1.8em}
 .film main,.saver header,.saver footer{display:none}
-.film header,.film footer{color:white;text-shadow:0 1px 5px #000;filter:drop-shadow(0 1px 3px #0007)}
+.film header,.film footer{color:white;filter:drop-shadow(0 1px 5px rgb(0 0 0 / 32%))}
 .film:not(.active) :is(header,footer):not(:focus-within),:fullscreen body:not(.active) :is(header,footer):not(:focus-within){opacity:0}
 :fullscreen body:not(.active){cursor:none}
 @media(max-width:650px){#date{display:none}header,footer{gap:1em}h1{font-size:1.2em}}
