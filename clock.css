@@ -56,7 +56,7 @@ body.pair{background:transparent}
 .pair.film .portrait-clock{display:none}
 .pair main time{font-size:calc(21.6vw * 48 / 67)}
 .pair section time{font-size:calc(21.6vw * 18 / 67)}
-html,body{background-color:var(--clock-edge,var(--paper))}
+html,body{width:100%;height:100%;overscroll-behavior:none;background-color:var(--paper)}
 html:has(body.pair){background:transparent}
 #play-film{position:fixed;left:50%;top:65%;transform:translateX(-50%);border:1px solid currentColor;border-radius:2em;padding:0 1.25em;z-index:2}
 #play-film[hidden]{display:none}
