@@ -5,9 +5,9 @@ let films = bundledFilms
 function parseFilms(text) {
   if(text.length>65536) throw Error('Oversized catalogue')
   const rows=JSON.parse(text)
-  if(!Array.isArray(rows) || rows.length>100 || !rows.length ||
+  if(!Array.isArray(rows) || rows.length>100 || new Set(rows.map(f=>f.scene)).size<3 ||
     !rows.every(f=>typeof f.id==='string' && /^[a-z0-9][a-z0-9_-]{0,47}$/.test(f.id)
-      && /^[a-f0-9]{64}$/.test(f.sha256) && /^[a-z0-9_]+$/.test(f.scene)
+      && /^[a-f0-9]{64}$/.test(f.sha256) && typeof f.scene==='string' && /^[a-z0-9_]+$/.test(f.scene)
       && Number.isFinite(f.seconds) && f.seconds>=5 && f.seconds<=30)) throw Error('Invalid catalogue')
   return rows
 }

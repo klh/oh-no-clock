@@ -10,19 +10,7 @@ $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split(
 let selected
 let previous = -1, animation, objectURL, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
-let remaining=[], signature=''
-function drawFilm(){
-  const key=films.map(f=>f.sha256).join()
-  if(!remaining.length || signature!==key) {
-    signature=key
-    remaining=films.slice()
-  }
-  const different=remaining.filter(f=>f.scene!==selected?.scene)
-  const pool=different.length?different:remaining
-  const pick=pool[Math.floor(Math.random()*pool.length)]
-  remaining.splice(remaining.indexOf(pick),1)
-  return pick
-}
+const shuffle=createShuffle()
 
 async function count(){
   body.classList.remove('film')
@@ -31,7 +19,7 @@ async function count(){
   previous=-1
   const now=new Date()
   firstSecond=Math.floor(+now/1000)
-  selected=drawFilm()
+  selected=shuffle.draw(films)
   index=cycle
   tick()
   if(objectURL) URL.revokeObjectURL(objectURL)
@@ -75,6 +63,7 @@ function tick(){
     if(phase==='counting' && video.readyState>=2){
       phase='starting'
       video.play().then(()=>{
+        shuffle.started(selected)
         phase='playing'
         body.classList.add('film')
       }).catch(()=>{phase='failed'})
