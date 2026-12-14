@@ -1,13 +1,17 @@
 # Oh No Clock
 
-Open site/index.html in a browser or serve site/ as static files. The deployed copy lives at https://klh.github.io/oh-no-clock/. The public repository contains the site and packaged downloads. Platform source lives in this workspace.
+[Watch the clock](https://klh.github.io/oh-no-clock/) · [Threads case study](https://threads.dk/work/oh-no-clock/) · [Full source](https://github.com/klh/oh-no-clock/tree/source)
 
-The clock preloads one complete HD movie during each five-second interval. Playback begins at frame zero and the player returns to current local time after two seconds for the first dancer plus one for each additional dancer. Film 6 is an alternate take for the hour. The footage is synthetic. Midjourney rendered the 3:2 films using upscaled 4K images as starting frames. The 1152 × 768 originals are in studio/echo and studio/hd. The MP4 files are original downloads. Only the player limits their displayed duration. The web sound switch plays a one-minute synthesized stereo shore loop. Screensavers are silent.
+The clock preloads an HD movie while showing local time for five seconds. Each unedited Midjourney film plays to the end, then the clock immediately shows the current time. Ten 1152 × 768 takes from upscaled 4K stills play in shuffled rounds. The player avoids consecutive takes from the same scene when possible. The web sound switch plays a synthesized shore loop. Screensavers are silent.
+
+## Add films without a new installer
+
+On the source branch, put unedited H.264 MP4s in site/films. Name them lake-step.mp4 or similar, using the prefix before the first hyphen to group takes by scene. Use lowercase letters, digits and hyphens, 5–30 seconds, at least 1152 × 720, at most 32 MiB each. Run `node catalogue.mjs` with ffprobe installed, review the generated files, commit site/films, site/films.json and site/catalogue.js, then run `git push origin HEAD:source` and `git subtree push --prefix site origin main`.
+
+Both screensavers check the live catalogue on startup and hourly. They verify SHA-256 before caching missing movies, keep the last complete set offline and include a bundled fallback. The website fetches individual films on demand.
 
 ## Build from the project root
 
-- macOS 12+ with Command Line Tools installed — run `bash mac/build.sh`. This produces a timestamped Developer ID signed Universal bundle. It is not notarized. To smoke test, run `clang -fobjc-arc -fmodules -framework Cocoa -framework WebKit -framework ScreenSaver mac/test.m -o build/test && build/test`.
-- Windows with .NET Framework 4.8 and Media Foundation — run `bash windows/build.sh` with the .NET SDK and zip. The unsigned .scr embeds films and caches them under LocalAppData/OhNoClock. Use /s to run, /p HWND to preview, or /c to show configuration information.
+- macOS with Command Line Tools and the Threads signing identity — run `bash mac/build.sh`. This produces a timestamped Developer ID signed Universal bundle. It is not notarized. To smoke test, run `clang -fobjc-arc -fmodules -framework Cocoa -framework WebKit -framework ScreenSaver mac/test.m -o build/test && build/test`.
+- Windows with .NET Framework 4.8 and Media Foundation — run `bash windows/build.sh` with the .NET SDK and zip. The unsigned .scr and .exe cache films under LocalAppData/OhNoClock. Use /s to run, /p HWND to preview, or /c to show configuration information.
 - Audio — install numpy and scipy, run `python3 ambient.py` with a studio directory present, then encode with `ffmpeg -i studio/shore.wav -b:a 128k site/shore.m4a`.
-
-To publish after committing changes, use `git subtree push --prefix site origin main`. Only the site subtree is public.

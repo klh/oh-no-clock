@@ -7,11 +7,22 @@ const paper = '#fffdf6'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
-// Each file stays intact. Two seconds for the first dancer, plus one per additional dancer.
-const dancers=[1,2,3,4,1,3,4]
+let selected
 let previous = -1, animation, objectURL, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
-let hour = Math.floor(Date.now()/3600000)
+let remaining=[], signature=''
+function drawFilm(){
+  const key=films.map(f=>f.sha256).join()
+  if(!remaining.length || signature!==key) {
+    signature=key
+    remaining=films.slice()
+  }
+  const different=remaining.filter(f=>f.scene!==selected?.scene)
+  const pool=different.length?different:remaining
+  const pick=pool[Math.floor(Math.random()*pool.length)]
+  remaining.splice(remaining.indexOf(pick),1)
+  return pick
+}
 
 async function count(){
   body.classList.remove('film')
@@ -20,19 +31,20 @@ async function count(){
   previous=-1
   const now=new Date()
   firstSecond=Math.floor(+now/1000)
-  const currentHour=Math.floor(+now/3600000)
-  index=now.getMinutes()===0 && (currentHour!==hour || now.getSeconds()<10 && !video.src) ? dancers.length-1 : cycle%(dancers.length-1)
-  hour=currentHour
+  selected=drawFilm()
+  index=cycle
   tick()
   if(objectURL) URL.revokeObjectURL(objectURL)
-  const url='films/'+index+'.mp4?v=12'
   try {
-    // Local WebKit screensavers read directly from the bundle.
-    if(location.protocol==='file:') video.src=url.split('?')[0]
-    else {
-      const response=await fetch(url,{signal:AbortSignal.timeout(30000)})
-      if(!response.ok) throw new Error('Film HTTP '+response.status)
-      objectURL=URL.createObjectURL(await response.blob())
+    if(location.protocol==='file:'){
+      if(isLocal(selected)) video.src='films/'+selected.id+'.mp4'
+      else {
+        const data=await getCached(selected.sha256)
+        if(!data) throw Error('Missing cached movie')
+        video.src='data:video/mp4;base64,'+data
+      }
+    } else {
+      objectURL=URL.createObjectURL(await fetchFilm(selected))
       video.src=objectURL
     }
     video.load()
@@ -55,10 +67,7 @@ video.addEventListener('error',()=>{
   else if(phase==='counting') phase='failed'
 })
 function tick(){
-  if(phase==='playing'){
-    if(video.currentTime>=dancers[index]+1) next()
-    return
-  }
+  if(phase==='playing') return
   if(phase==='starting') return
   const elapsed=performance.now()-started
   if(elapsed>=5000 && (saver || !document.hidden)){
@@ -94,6 +103,7 @@ function tick(){
   }
 }
 count()
+watchFilms()
 setInterval(tick,16)
 document.addEventListener('visibilitychange',()=>{
   if(saver || phase!=='playing') return
@@ -118,3 +128,17 @@ function active(){
 }
 for(const type of ['pointermove','pointerdown','keydown']) addEventListener(type,active)
 active()
+if(location.hash==='#screensavers') $('dialog').showModal()
+let notice
+$('#share').onclick=async()=>{
+  if(navigator.share){
+    try {return await navigator.share({title:'Oh No Clock',url:home})}
+    catch(e){if(e.name==='AbortError')return}
+  }
+  try {
+    await navigator.clipboard.writeText(home)
+    $('output').textContent='Link copied'
+    clearTimeout(notice)
+    notice=setTimeout(()=>$('output').textContent='',2400)
+  } catch {prompt('Copy this link',home)}
+}
