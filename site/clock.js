@@ -3,12 +3,12 @@ const body = document.body, video = $('video'), face = $('time')
 const embedMode=new URLSearchParams(location.search).get('embed')
 const saver = location.hash === '#saver' || ['1','pair'].includes(embedMode)
 body.classList.toggle('saver',saver)
-const palette = ['#e72e19','#1949ed','#00795d','#7432ca','#d52036','#006b91','#b34400']
+const palette = ['#e31f26','#fcb315','#1949ed','#a36aa5']
+const paper = '#ffffff'
 const theme=$('meta[name="theme-color"]'), playFilm=$('#play-film')
 video.defaultMuted=true
 video.muted=true
 video.playsInline=true
-const paper = '#fffdf6'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
@@ -134,11 +134,11 @@ function tick(){
   const now=new Date(), epoch=Math.floor(+now/1000)
   if(epoch!==previous){
     // Commit the palette and the wipe together on the same clock beat.
-    const ink=currentColour(epoch*1000)
+    const accent=currentColour(epoch*1000)
     const part=Math.max(0,epoch-firstSecond)
     previous=epoch
-    const light=epoch%2===1
-    const bg=light?paper:ink, fg=light?ink:paper
+    const inverted=epoch%2===1
+    const bg=inverted?paper:accent, fg=inverted?accent:paper
     theme.content=bg
     if(embedMode!=='pair'){
       document.documentElement.style.backgroundColor=bg
