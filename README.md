@@ -18,7 +18,7 @@ For the production web build, run `npm run build` on the source branch. This reg
 - Windows with .NET Framework 4.8 and Media Foundation — run `bash windows/build.sh` with the .NET SDK and zip. The unsigned .scr and .exe cache films under LocalAppData/OhNoClock. Use /s to run, /p HWND to preview, or /c to show configuration information.
 - Audio — install numpy and scipy, run `python3 ambient.py` with a studio directory present, then encode with `ffmpeg -i studio/shore.wav -b:a 128k site/shore.m4a`.
 
-The 1.4 archives bundle 13 films. Three additional HD takes are delivered by the film feed. To recreate the original offline packages, build the parent of the 16-film catalogue commit.
+The 1.4 archives bundle 13 films. Thirteen additional HD takes are delivered by the film feed. To recreate the original offline packages, build the parent of the 16-film catalogue commit.
 
 ## Embed
 

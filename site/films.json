@@ -30,6 +30,18 @@
     "sha256": "21726a48ec8c15d0396f4c02eda6f3ae5ef151f1834a07a2a1f0626c5bc7a397"
   },
   {
+    "id": "lake-circle",
+    "seconds": 5.208333,
+    "scene": "lake",
+    "sha256": "96dc60dc55081d1b428673520a60d6d2743113df39a906ec01a88734a507efcd"
+  },
+  {
+    "id": "lake-dip",
+    "seconds": 5.208333,
+    "scene": "lake",
+    "sha256": "9d18fa35a5188d69d0cd7500022018d44e20c4eb030ecd613e1c6b8b09847763"
+  },
+  {
     "id": "lake-pause",
     "seconds": 5.208333,
     "scene": "lake",
@@ -46,6 +58,18 @@
     "seconds": 5.208333,
     "scene": "lake",
     "sha256": "904f43832d2099fb10f102c3fff8530ae95a96f1833f305216230bbbec626e71"
+  },
+  {
+    "id": "lake-turn",
+    "seconds": 5.208333,
+    "scene": "lake",
+    "sha256": "f5670094d46c98b9f4c53f7c68443f286bd14e757390d81c03e551d703325a43"
+  },
+  {
+    "id": "mist-arch",
+    "seconds": 5.208333,
+    "scene": "mist",
+    "sha256": "25b12bb9ba28829d1aa2f884fe0885a7c54f8173260212d7b439864236251e4a"
   },
   {
     "id": "mist-lift",
@@ -66,10 +90,40 @@
     "sha256": "6c247f70dcc3ca433678869d09d504ea0a35c1a3724e24c5633cdd65f9f64b86"
   },
   {
+    "id": "mist-spin",
+    "seconds": 5.208333,
+    "scene": "mist",
+    "sha256": "570228fc592b3c6be8e01585fd457adf4c446435618c1f9a8c72d5fb5567497c"
+  },
+  {
     "id": "mist-still",
     "seconds": 5.208333,
     "scene": "mist",
     "sha256": "23681fbbc3ded14fcf1947adaa5a08074a84b181e8d3fadfd9dc0e26a7fa9400"
+  },
+  {
+    "id": "mist-wrap",
+    "seconds": 5.208333,
+    "scene": "mist",
+    "sha256": "9fe9ba1be2e333f137ed5fdf610948be107af67983cb0b46880b09cbf3e2abef"
+  },
+  {
+    "id": "sea-bow",
+    "seconds": 5.208333,
+    "scene": "sea",
+    "sha256": "0da0737d54de879cd601679ae02410d1c53d01d280bf49e1515d7197dbb577a2"
+  },
+  {
+    "id": "sea-fan",
+    "seconds": 5.208333,
+    "scene": "sea",
+    "sha256": "8c41838b25f87aca34c63d4f1aa56c214347c8ac2f130fb9e8bf7abed0aea3fa"
+  },
+  {
+    "id": "sea-kneel",
+    "seconds": 5.208333,
+    "scene": "sea",
+    "sha256": "e3309763036a9e4f00ec10b3ff27db9f4f85675544fbc580fe1bbb87c0588efd"
   },
   {
     "id": "sea-wings",
@@ -88,6 +142,12 @@
     "seconds": 5.208333,
     "scene": "solo",
     "sha256": "9c38b3b00f1dd86afd4f8d123bc4805425167ec1899e6b45765c51f419219bc7"
+  },
+  {
+    "id": "solo-sweep",
+    "seconds": 5.208333,
+    "scene": "solo",
+    "sha256": "0d32aa093564d370cfcefddb5de85ec29fc109b98a604d2b338f07b794e145d7"
   },
   {
     "id": "solo-turn",
