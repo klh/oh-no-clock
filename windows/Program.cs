@@ -123,8 +123,8 @@ class Program {
         video.MediaOpened+=(s,e)=>{ready=true;Report("Opened "+video.NaturalVideoWidth+"x"+video.NaturalVideoHeight);};
         video.MediaEnded+=(s,e)=>{
             if(!playing)return;
-            bool valid=video.NaturalVideoWidth>0 && video.Position.TotalSeconds>=selected.seconds-0.15;
-            Report("Played through "+video.Position.TotalSeconds);
+            bool valid=video.NaturalVideoWidth>0 && video.Position.TotalSeconds>=Math.Floor(selected.seconds) && watch.Elapsed.TotalSeconds>=selected.seconds-0.2;
+            Report("Played through "+video.Position.TotalSeconds+" at MediaEnded after "+watch.Elapsed.TotalSeconds+" seconds");
             cycle++; Count();
             Report("Clock resumed "+text.Text);
             if(smoke)Application.Current.Shutdown(valid?0:5);
@@ -135,7 +135,7 @@ class Program {
             var now=DateTime.Now;
             int part=(int)watch.Elapsed.TotalSeconds;
             if(part>=5 && ready) {
-                playing=true;
+                playing=true; watch.Restart();
                 video.Visibility=Visibility.Visible;
                 video.Play();
                 layer.Visibility=Visibility.Hidden;
