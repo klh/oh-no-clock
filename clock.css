@@ -29,7 +29,7 @@ a{display:block;color:#ce2310;font-weight:bold;margin-top:1.8em}
 .film:not(.active) :is(header,footer):not(:focus-within),:fullscreen body:not(.active) :is(header,footer):not(:focus-within){opacity:0}
 :fullscreen body:not(.active){cursor:none}
 @media(max-width:650px){#date{display:none}header,footer{gap:1em}h1{font-size:1.2em}}
-@media(max-aspect-ratio: 5/4){video{object-fit:contain}}
+
 @media(max-width:350px){#sound span{display:none}}
 .credit{margin:0;color:inherit;text-decoration:none}
 footer div{min-width:0}
