@@ -13,8 +13,18 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
 let selected
-let previous = -1, animation, phase, started, index, firstSecond
+let previous = -1, animation, phase, started, firstSecond
 let cycle = Math.floor(Date.now()/10000)
+const beat=()=>Math.floor(Date.now()/1000)*1000
+let colourStart=beat(), colourIndex=cycle%palette.length
+function currentColour(now){
+  const steps=Math.floor((now-colourStart)/8000)
+  if(steps>0){
+    colourIndex=(colourIndex+steps)%palette.length
+    colourStart+=steps*8000
+  }
+  return palette[colourIndex]
+}
 let historyStore
 try{if(!saver)historyStore=window.localStorage}catch{}
 const shuffle=createShuffle(historyStore)
@@ -51,7 +61,7 @@ async function count(){
   firstSecond=Math.floor(+now/1000)
   selected=shuffle.draw(films)
   video.dataset.scene=selected.scene
-  index=cycle
+
   tick()
   playFilm.hidden=true
   try {
@@ -76,6 +86,7 @@ async function count(){
 
 function next(){
   if(phase!=='playing' && phase!=='failed') return
+  if(phase==='playing')colourStart=beat()
   video.autoplay=false
   video.pause()
   cycle++
@@ -122,9 +133,11 @@ function tick(){
   }
   const now=new Date(), epoch=Math.floor(+now/1000)
   if(epoch!==previous){
+    // Commit the palette and the wipe together on the same clock beat.
+    const ink=currentColour(epoch*1000)
     const part=Math.max(0,epoch-firstSecond)
     previous=epoch
-    const ink=palette[index%palette.length], light=epoch%2===1
+    const light=epoch%2===1
     const bg=light?paper:ink, fg=light?ink:paper
     theme.content=bg
     if(embedMode!=='pair'){
@@ -133,7 +146,7 @@ function tick(){
     }
     if(phase==='playing')return
     body.style.color=fg
-    body.style.setProperty('--last',part?fg:bg)
+    body.style.setProperty('--last',part?body.style.getPropertyValue('--bg'):bg)
     body.style.setProperty('--bg',bg)
     const value=now.toTimeString().slice(0,8)
     for(const clock of faces){
@@ -151,7 +164,11 @@ function tick(){
 }
 count()
 watchFilms()
-setInterval(tick,16)
+function frame(){
+  tick()
+  requestAnimationFrame(frame)
+}
+requestAnimationFrame(frame)
 document.addEventListener('visibilitychange',()=>{
   if(saver || phase!=='playing') return
   if(document.hidden) video.pause()
