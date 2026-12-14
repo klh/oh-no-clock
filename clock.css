@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--paper:#fffdf6;--ink:#f5321c;--edge:clamp(20px,3vw,60px)}
+:root{--paper:#ffffff;--ink:#e31f26;--edge:clamp(20px,3vw,60px)}
 body{margin:0;overflow:hidden;font:600 clamp(13px,1.15vw,24px) Arial,sans-serif;background:var(--paper);color:var(--ink)}
 video,main,#wipe,.wipe,time{position:fixed;inset:0;width:100%;height:100%}
 video,.pair canvas{object-fit:cover;object-position:center;background:#151515}
