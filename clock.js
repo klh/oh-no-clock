@@ -7,21 +7,68 @@ const paper = '#fffdf6'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
-let pending = false
-let previous = -1, loaded = -1, lastPhase = -1, animation
-function tick(){
-  const now = new Date(), seconds = now.getSeconds()
-  const epoch = Math.floor(+now/1000), cycle = Math.floor(epoch/10)
-  const part = seconds%10, film = part>=5
-  const index = !now.getMinutes() && seconds<10 ? 6 : cycle%6
-  if(index!==loaded){
-    loaded=index
-    video.src='films/'+index+'.mp4'
+let previous = -1, animation, objectURL, phase, started, index, firstSecond
+let cycle = Math.floor(Date.now()/10000)
+let hour = Math.floor(Date.now()/3600000)
+
+async function count(){
+  body.classList.remove('film')
+  phase='loading'
+  started=performance.now()
+  previous=-1
+  const now=new Date()
+  firstSecond=Math.floor(+now/1000)
+  const currentHour=Math.floor(+now/3600000)
+  index=now.getMinutes()===0 && (currentHour!==hour || now.getSeconds()<10 && !video.src) ? 6 : cycle%6
+  hour=currentHour
+  tick()
+  if(objectURL) URL.revokeObjectURL(objectURL)
+  const url='films/'+index+'.mp4?v=3'
+  try {
+    // Local WebKit screensavers read directly from the bundle.
+    if(location.protocol==='file:') video.src=url
+    else {
+      const response=await fetch(url,{signal:AbortSignal.timeout(30000)})
+      if(!response.ok) throw new Error('Film HTTP '+response.status)
+      objectURL=URL.createObjectURL(await response.blob())
+      video.src=objectURL
+    }
     video.load()
+    phase='counting'
+  } catch(error) {
+    console.warn(error)
+    phase='failed'
   }
+}
+
+function next(){
+  cycle++
+  count()
+}
+video.addEventListener('ended',next)
+video.addEventListener('error',()=>{
+  if(phase==='playing') next()
+  else if(phase==='counting') phase='failed'
+})
+function tick(){
+  if(phase==='playing' || phase==='starting') return
+  const elapsed=performance.now()-started
+  if(elapsed>=5000 && !document.hidden){
+    if(phase==='failed') return next()
+    if(phase==='counting' && video.readyState>=3){
+      phase='starting'
+      video.play().then(()=>{
+        phase='playing'
+        body.classList.add('film')
+      }).catch(()=>{phase='failed'})
+      return
+    }
+  }
+  const now=new Date(), epoch=Math.floor(+now/1000)
   if(epoch!==previous){
+    const part=Math.max(0,epoch-firstSecond)
     previous=epoch
-    const ink=palette[index%3], light=part%2===1
+    const ink=palette[index%3], light=epoch%2===1
     const bg=light?paper:ink, fg=light?ink:paper
     body.style.color=fg
     body.style.setProperty('--last',part?fg:bg)
@@ -31,27 +78,20 @@ function tick(){
     face.innerHTML=value.replaceAll(':','<i></i>')
     $('#date').textContent=calendar.format(now)
     animation?.cancel()
-    if(part>0 && !film && !reduced.matches){
+    if(part>0 && !reduced.matches){
       const cut=['0 100% 0 0','100% 0 0 0','0 0 0 100%','0 0 100% 0'][(part-1+2*(cycle%2))%4]
       animation=$('#wipe').animate([{clipPath:'inset('+cut+')'},{clipPath:'inset(0)'}],
         {duration:245,easing:'cubic-bezier(.22,.7,.2,1)',delay:-now.getMilliseconds()})
     }
   }
-  if(!film){
-    if(!video.paused) video.pause()
-    body.classList.remove('film')
-  }else if(lastPhase!==cycle || video.paused){
-    lastPhase=cycle
-    if(!pending && video.readyState>=2 && !video.ended){
-      video.currentTime=part-5+now.getMilliseconds()/1000
-      pending=true
-      video.play().then(()=>{if(new Date().getSeconds()%10>=5)body.classList.add('film')}).catch(()=>{}).finally(()=>{pending=false})
-    }
-  }
 }
-tick()
+count()
 setInterval(tick,40)
-document.addEventListener('visibilitychange',()=>{lastPhase=-1;tick()})
+document.addEventListener('visibilitychange',()=>{
+  if(phase!=='playing') return
+  if(document.hidden) video.pause()
+  else video.play().catch(next)
+})
 const audio=$('audio'), sound=$('#sound')
 sound.onclick=async()=>{
   if(audio.paused) await audio.play()
