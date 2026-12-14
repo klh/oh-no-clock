@@ -30,6 +30,12 @@
     "sha256": "21726a48ec8c15d0396f4c02eda6f3ae5ef151f1834a07a2a1f0626c5bc7a397"
   },
   {
+    "id": "lake-rise",
+    "seconds": 5.208333,
+    "scene": "lake",
+    "sha256": "08ae8f49b69d007a3e4945593a46d08cede18fac24b174b8c8f73309e7a28a6b"
+  },
+  {
     "id": "lake-step",
     "seconds": 5.208333,
     "scene": "lake",
@@ -52,6 +58,18 @@
     "seconds": 5.208333,
     "scene": "mist",
     "sha256": "23681fbbc3ded14fcf1947adaa5a08074a84b181e8d3fadfd9dc0e26a7fa9400"
+  },
+  {
+    "id": "sea-wings",
+    "seconds": 5.208333,
+    "scene": "sea",
+    "sha256": "f0b031add000875551a5eca274606ac184e3dfb2d91b4d997ce9449ae5c076c3"
+  },
+  {
+    "id": "solo-arc",
+    "seconds": 5.208333,
+    "scene": "solo",
+    "sha256": "82c27cfc83317f041659dce8a749abd9555a77077ab0841d4207ab710e548d88"
   },
   {
     "id": "solo-turn",

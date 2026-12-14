@@ -25,7 +25,7 @@ static class Library {
     static Film[] Parse(string json) {
         if(json.Length>65536)throw new InvalidDataException();
         var rows=new JavaScriptSerializer().Deserialize<Film[]>(json);
-        if(rows.Length>100 || rows.Length==0 || rows.Any(f=>!Regex.IsMatch(f.id,@"\A[a-z0-9][a-z0-9_-]{0,47}\z") ||
+        if(rows.Length>100 || rows.Select(f=>f.scene).Distinct().Count()<3 || rows.Any(f=>string.IsNullOrEmpty(f.scene) || !Regex.IsMatch(f.id,@"\A[a-z0-9][a-z0-9_-]{0,47}\z") ||
             !Regex.IsMatch(f.sha256,@"\A[a-f0-9]{64}\z") || !(f.seconds>=5 && f.seconds<=30)))throw new InvalidDataException();
         return rows;
     }

@@ -12,5 +12,8 @@ const films = readdirSync('site/films').filter(f=>f.endsWith('.mp4')).sort().map
   return {id,seconds,scene:({0:'solo',1:'lake',3:'sea',5:'studio',6:'sea'})[id] || id.split('-')[0],sha256:createHash('sha256').update(data).digest('hex')}
 })
 if(films.length<10 || new Set(films.map(f=>f.sha256)).size!==films.length||films.length>100)throw Error('Expected 10–100 distinct films')
+for(const scene of new Set(films.map(f=>f.scene))){
+  if(films.filter(f=>f.scene===scene).length*3>films.length)throw Error('Too many takes of '+scene+' for two intervening scenes')
+}
 writeFileSync('site/films.json',JSON.stringify(films,null,2)+'\n')
 writeFileSync('site/catalogue.js','const bundledFilms = '+JSON.stringify(films)+'\n')

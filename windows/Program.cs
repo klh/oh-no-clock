@@ -31,6 +31,8 @@ class Program {
         app.Startup+=async (sender,ev)=>{
             if(!smoke){_=Library.Monitor();return;}
             try{
+                FilmShuffle.Test(Library.Current);
+                Report("Verified 1000 shuffled rounds");
                 Library.TestDownload();
                 await Library.Refresh();
                 Report("Verified remote download and SHA-256");
@@ -93,24 +95,14 @@ class Program {
         Film selected=null;
         var watch=new System.Diagnostics.Stopwatch();
         int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1;
-        var random=new Random();
-        var remaining=new System.Collections.Generic.List<Film>();
-        string signature=null;
+        var shuffle=new FilmShuffle();
         bool playing=false, ready=false;
         double peakPosition=0;
         int decodedWidth=0;
         void Count() {
             var now=DateTime.Now;
             var items=Library.Current;
-            string key=string.Join(",",items.Select(f=>f.sha256));
-            if(remaining.Count==0 || key!=signature){
-                signature=key;
-                remaining=items.ToList();
-            }
-            var pool=remaining.Where(f=>f.scene!=selected?.scene).ToList();
-            if(pool.Count==0)pool=remaining;
-            selected=smoke?items[0]:pool[random.Next(pool.Count)];
-            remaining.Remove(selected);
+            selected=smoke?items[0]:shuffle.Draw(items);
             index=cycle;
             last=-1;
             ready=playing=false;
@@ -143,6 +135,7 @@ class Program {
             var now=DateTime.Now;
             int part=(int)watch.Elapsed.TotalSeconds;
             if(part>=5 && ready) {
+                shuffle.Started(selected);
                 playing=true; watch.Restart();
                 video.Visibility=Visibility.Visible;
                 video.Play();
