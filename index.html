@@ -2,28 +2,40 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oh No Clock</title>
-<meta name="description" content="Five seconds of time. Two to five seconds of dance. A local clock with original AI dance films and the sound of the shore.">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="clock.css?v=12">
+<meta name="description" content="Five seconds of local time, then a short dance film. A clock by Threads for the web, macOS and Windows.">
+<link rel="canonical" href="https://klh.github.io/oh-no-clock/">
+<meta property="og:url" content="https://klh.github.io/oh-no-clock/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Oh No Clock — Threads">
+<meta property="og:description" content="Five seconds of local time, then a short dance film. Watch online or download the screensaver.">
+<meta property="og:image" content="https://klh.github.io/oh-no-clock/share.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oh No Clock and three dancers in black against a pale sky">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://klh.github.io/oh-no-clock/share.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="clock.css?v=13">
 </head><body>
 <video muted playsinline preload="auto" aria-label="Contemporary dance film"></video>
 <main><div id="wipe"></div><time></time></main>
 <header>
 <h1><span class="mark"></span>OH NO CLOCK</h1>
 <button id="sound" aria-pressed="false" title="Ambient shore sound"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-10v4"/></svg><span>Sound off</span></button>
+<button id="share" aria-label="Share" title="Share"><svg viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3v11h18V10h-2"/></svg><span>Share</span></button>
 <button id="full" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
-</header>
+</header><output role="status"></output>
 <footer>
 <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg><span id="city"></span></div>
 <span id="date"></span>
+<a class="credit" href="https://threads.dk/work/oh-no-clock/">Threads ↗</a>
 <button id="download"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Screensavers</button>
 </footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form>
 <h2>Screensavers</h2>
-<p>Seven HD dance films generated from 4K stills, including a special take on the hour. Plays offline, in silence.</p>
-<a download href="downloads/OhNoClock-macOS.zip?v=12">macOS · Intel & Apple silicon ↓</a>
+<p>HD dance films made from 4K stills, shuffled each round. The screensavers play silently offline and download new films automatically when connected.</p>
+<a download href="downloads/OhNoClock-macOS.zip?v=13">macOS · Intel & Apple silicon ↓</a>
 <p>Unzip and open the .saver file. Signed by Threads with Apple Developer ID. This build is not notarized. macOS may block installation.</p>
-<a download href="downloads/OhNoClock-Windows.zip?v=12">Windows · .NET 4.8 ↓</a>
-<p>Unzip to a permanent folder. Right-click the unsigned .scr file and choose Install.</p>
-</dialog>
-<audio loop preload="none" src="shore.m4a"></audio><script src="clock.js?v=12"></script>
+<a download href="downloads/OhNoClock-Windows.zip?v=13">Windows · .NET 4.8 ↓</a>
+<p>Unzip to a permanent folder. Run the .exe to watch or right-click the .scr and choose Install. Both are unsigned.</p>
+<a href="https://github.com/klh/oh-no-clock/tree/source">Source on GitHub ↗</a></dialog>
+<audio loop preload="none" src="shore.m4a"></audio><script src="catalogue.js?v=13"></script><script src="library.js?v=13"></script><script src="clock.js?v=13"></script>
 </body></html>
