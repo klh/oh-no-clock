@@ -12,12 +12,12 @@ int main(void) {
     [view startAnimation];
     WKWebView *web=(WKWebView *)view.subviews.firstObject;
     __block BOOL clock=NO,film=NO;
-    for(int i=0;i<14 && !(clock && film);i++){
-      [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:1]];
+    for(int i=0;i<80 && !(clock && film);i++){
+      [NSRunLoop.currentRunLoop runUntilDate:[NSDate dateWithTimeIntervalSinceNow:0.2]];
       [web evaluateJavaScript:@"[document.body.className,document.querySelector('time').dateTime,document.querySelector('video').currentTime,document.querySelector('video').readyState,document.hidden]" completionHandler:^(NSArray *data,NSError *error){
          NSLog(@"%@ %@",data,error);
          if([data[0] containsString:@"saver"] && [data[1] length]==8){
-           if([data[0] containsString:@"film"] && [data[2] doubleValue]>0.5) film=YES;
+           if([data[0] containsString:@"film"] && [data[2] doubleValue]>0.2) film=YES;
            if(film && ![data[0] containsString:@"film"]) clock=YES;
          }
       }];

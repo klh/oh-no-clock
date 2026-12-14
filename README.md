@@ -2,7 +2,7 @@
 
 Open site/index.html in a browser or serve site/ as static files. The deployed copy lives at https://klh.github.io/oh-no-clock/. The public repository contains the site and packaged downloads. Platform source lives in this workspace.
 
-The clock preloads one complete HD movie during each five-second interval. Playback begins at frame zero and the ended event restores current local time. Film 6 is an alternate take for the hour. The footage is synthetic. Midjourney rendered the 3:2 films using upscaled 4K images as starting frames. The original HD downloads are in studio/hd. The web sound switch plays a one-minute synthesized stereo shore loop. Screensavers are silent.
+The clock preloads one complete HD movie during each five-second interval. Playback begins at frame zero and the player returns to current local time after two seconds for the first dancer plus one for each additional dancer. Film 6 is an alternate take for the hour. The footage is synthetic. Midjourney rendered the 3:2 films using upscaled 4K images as starting frames. The 1152 × 768 originals are in studio/echo and studio/hd. The MP4 files are original downloads. Only the player limits their displayed duration. The web sound switch plays a one-minute synthesized stereo shore loop. Screensavers are silent.
 
 ## Build from the project root
 

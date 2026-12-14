@@ -3,7 +3,7 @@ set -eu
 dest=build/OhNoClock.saver/Contents
 mkdir -p "$dest"/{MacOS,Resources} site/downloads
 install -m 644 mac/Info.plist "$dest/"
-rsync -a --exclude downloads --exclude shore.m4a site/ "$dest/Resources/"
+rsync -a --delete --exclude downloads --exclude shore.m4a site/ "$dest/Resources/"
 clang -fobjc-arc -fmodules -O2 -bundle -arch arm64 -arch x86_64 -mmacosx-version-min=12.0 -framework ScreenSaver -framework WebKit -framework Cocoa mac/Clock.m -o "$dest/MacOS/OhNoClock"
 lipo -archs build/OhNoClock.saver/Contents/MacOS/OhNoClock | rg 'x86_64 arm64|arm64 x86_64'
 codesign --force --options runtime --timestamp --sign "Developer ID Application: Threads (X6L9KR57XX)" build/OhNoClock.saver

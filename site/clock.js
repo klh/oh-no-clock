@@ -7,6 +7,8 @@ const paper = '#fffdf6'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
+// Each file stays intact. Two seconds for the first dancer, plus one per additional dancer.
+const dancers=[1,2,3,4,1,3,4]
 let previous = -1, animation, objectURL, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
 let hour = Math.floor(Date.now()/3600000)
@@ -19,11 +21,11 @@ async function count(){
   const now=new Date()
   firstSecond=Math.floor(+now/1000)
   const currentHour=Math.floor(+now/3600000)
-  index=now.getMinutes()===0 && (currentHour!==hour || now.getSeconds()<10 && !video.src) ? 6 : cycle%6
+  index=now.getMinutes()===0 && (currentHour!==hour || now.getSeconds()<10 && !video.src) ? dancers.length-1 : cycle%(dancers.length-1)
   hour=currentHour
   tick()
   if(objectURL) URL.revokeObjectURL(objectURL)
-  const url='films/'+index+'.mp4?v=4'
+  const url='films/'+index+'.mp4?v=12'
   try {
     // Local WebKit screensavers read directly from the bundle.
     if(location.protocol==='file:') video.src=url.split('?')[0]
@@ -42,6 +44,8 @@ async function count(){
 }
 
 function next(){
+  if(phase!=='playing' && phase!=='failed') return
+  video.pause()
   cycle++
   count()
 }
@@ -51,7 +55,11 @@ video.addEventListener('error',()=>{
   else if(phase==='counting') phase='failed'
 })
 function tick(){
-  if(phase==='playing' || phase==='starting') return
+  if(phase==='playing'){
+    if(video.currentTime>=dancers[index]+1) next()
+    return
+  }
+  if(phase==='starting') return
   const elapsed=performance.now()-started
   if(elapsed>=5000 && (saver || !document.hidden)){
     if(phase==='failed') return next()
@@ -86,7 +94,7 @@ function tick(){
   }
 }
 count()
-setInterval(tick,40)
+setInterval(tick,16)
 document.addEventListener('visibilitychange',()=>{
   if(saver || phase!=='playing') return
   if(document.hidden) video.pause()

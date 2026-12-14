@@ -82,12 +82,13 @@ class Program {
         var inks=new[]{Color.FromRgb(245,50,28),Color.FromRgb(25,73,237),Color.FromRgb(213,32,54)};
         var white=new SolidColorBrush(Color.FromRgb(255,253,246));
         var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
+        int[] dancers={1,2,3,4,1,3,4};
         var watch=new System.Diagnostics.Stopwatch();
         int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1, hour=-1;
         bool playing=false, ready=false;
         void Count() {
             var now=DateTime.Now;
-            index=now.Minute==0 && now.Hour!=hour && now.Second<15 ? 6 : cycle%6;
+            index=now.Minute==0 && now.Hour!=hour && now.Second<15 ? dancers.Length-1 : cycle%(dancers.Length-1);
             hour=now.Hour;
             last=-1;
             ready=playing=false;
@@ -100,10 +101,15 @@ class Program {
             watch.Restart();
         }
         video.MediaOpened+=(s,e)=>ready=true;
-        video.MediaEnded+=(s,e)=>{cycle++;Count();};
+        video.MediaEnded+=(s,e)=>{if(playing){cycle++;Count();}};
         video.MediaFailed+=(s,e)=>{ready=playing=false;layer.Visibility=Visibility.Visible;};
         timer.Tick+=(s,e)=>{
-            if(playing) return;
+            if(playing) {
+                if(video.Position.TotalSeconds>=dancers[index]+1) {
+                    video.Pause(); cycle++; Count();
+                }
+                return;
+            }
             var now=DateTime.Now;
             int part=(int)watch.Elapsed.TotalSeconds;
             if(part>=5 && ready) {
