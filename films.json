@@ -1,0 +1,44 @@
+[
+  {
+    "id": "0",
+    "seconds": 2,
+    "hourly": false,
+    "sha256": "53bd38fb7cf0855c14eec3f36d21dd0578fa75a6a3664ce87c33513689fa2d57"
+  },
+  {
+    "id": "1",
+    "seconds": 3,
+    "hourly": false,
+    "sha256": "b3d779a75837b590b348bea5361216577dfc878b5fed3fede745506c214f2789"
+  },
+  {
+    "id": "2",
+    "seconds": 4,
+    "hourly": false,
+    "sha256": "a9d77e06211a84ba749de341b7f3e6f54e380d9e9e9fa9e6ae232def96d8f8b6"
+  },
+  {
+    "id": "3",
+    "seconds": 5,
+    "hourly": false,
+    "sha256": "98a587eb29e4d4b6333593bbd4b7dcdb984142e3d715b097a672d8ceead2c245"
+  },
+  {
+    "id": "4",
+    "seconds": 2,
+    "hourly": false,
+    "sha256": "2521a679b090776dd335be2bcc7044fc0f8cc700d39c65498a694971ef9977a2"
+  },
+  {
+    "id": "5",
+    "seconds": 4,
+    "hourly": false,
+    "sha256": "48dd382f111065fca1903addb3168d19d37a177b78b0ebd0bb04ecbe79aa2e53"
+  },
+  {
+    "id": "6",
+    "seconds": 5,
+    "hourly": true,
+    "sha256": "21726a48ec8c15d0396f4c02eda6f3ae5ef151f1834a07a2a1f0626c5bc7a397"
+  }
+]
