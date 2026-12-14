@@ -30,6 +30,24 @@
     "sha256": "21726a48ec8c15d0396f4c02eda6f3ae5ef151f1834a07a2a1f0626c5bc7a397"
   },
   {
+    "id": "fjord-open",
+    "seconds": 5.208333,
+    "scene": "fjord",
+    "sha256": "bcfdcc80a947243fa3342b8f072b841fb8281821bc31c4fcdf00382afe188ad5"
+  },
+  {
+    "id": "harbour-bow",
+    "seconds": 5.208333,
+    "scene": "harbour",
+    "sha256": "02ba7621a2810cb028bb7174f4b09db5e56597d53dede8c961974646910ca95d"
+  },
+  {
+    "id": "kerala-wave",
+    "seconds": 5.208333,
+    "scene": "kerala",
+    "sha256": "0bf255749a96bcfa469d50808109414c7dd5a5fa351f380b343fac702d6c06fe"
+  },
+  {
     "id": "lake-circle",
     "seconds": 5.208333,
     "scene": "lake",
@@ -108,6 +126,12 @@
     "sha256": "9fe9ba1be2e333f137ed5fdf610948be107af67983cb0b46880b09cbf3e2abef"
   },
   {
+    "id": "osaka-march",
+    "seconds": 5.208333,
+    "scene": "osaka",
+    "sha256": "39afee6f200471f4456d68d666c8ce4a893c2eba6315e2d1d3d351ada25d317e"
+  },
+  {
     "id": "sea-bow",
     "seconds": 5.208333,
     "scene": "sea",
@@ -130,6 +154,12 @@
     "seconds": 5.208333,
     "scene": "sea",
     "sha256": "f0b031add000875551a5eca274606ac184e3dfb2d91b4d997ce9449ae5c076c3"
+  },
+  {
+    "id": "sinan-pivot",
+    "seconds": 5.208333,
+    "scene": "sinan",
+    "sha256": "9cc977dc55d92ec47ecc600fd0fbd95dce8651cfc9d598b5c79b067ef78251b5"
   },
   {
     "id": "solo-arc",
