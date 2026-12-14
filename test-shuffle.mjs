@@ -9,8 +9,8 @@ for(let round=0;round<10000;round++){
   const seen=new Set()
   for(const _ of films){
     const pick=shuffle.draw(films)
-    assert(!history.includes(pick.scene))
-    history.push(pick.scene)
+    assert(!history.includes(pick.sha256))
+    history.push(pick.sha256)
     if(history.length>2)history.shift()
     seen.add(pick.sha256)
     shuffle.started(pick)
@@ -19,10 +19,20 @@ for(let round=0;round<10000;round++){
 }
 for(let i=0;i<1000;i++){
   const pick=shuffle.draw(i%7?films:films.slice(0,-1))
-  assert(!history.includes(pick.scene))
+  assert(!history.includes(pick.sha256))
   if(i%5===0)continue // simulate preload failure
   history.shift()
-  history.push(pick.scene)
+  history.push(pick.sha256)
   shuffle.started(pick)
 }
 console.log(films.length+' films, 10,000 rounds plus catalogue changes and failed loads passed')
+// Identical scene labels and catalogue reordering must not constrain the draw.
+const same=films.map(f=>({...f,scene:'lake'}))
+const first=runInNewContext(readFileSync('site/shuffle.js','utf8')+';createShuffle()', {Math:{random:()=>0,floor:Math.floor}})
+const seen=new Set()
+for(let i=0;i<same.length;i++){
+  const pick=first.draw(i%2?[...same].reverse():same)
+  seen.add(pick.sha256)
+  first.started(pick)
+}
+assert.equal(seen.size,same.length)

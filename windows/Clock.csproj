@@ -3,12 +3,13 @@
 <TargetFramework>net48</TargetFramework>
 <OutputType>WinExe</OutputType>
 <LangVersion>latest</LangVersion>
+<Version>1.5.0</Version>
 <AssemblyName>OhNoClock</AssemblyName>
 </PropertyGroup>
 <ItemGroup>
 <Reference Include="System.Windows.Forms"/><Reference Include="System.Drawing"/>
 <Reference Include="System.Net.Http"/><Reference Include="System.Web.Extensions"/><Reference Include="WindowsBase"/><Reference Include="PresentationCore"/><Reference Include="PresentationFramework"/>
-<EmbeddedResource Include="../site/films.json" LogicalName="films.json"/>
-<EmbeddedResource Include="../site/films/*.mp4" LogicalName="%(Filename)%(Extension)" />
+<EmbeddedResource Include="../build/offline/films.json" LogicalName="films.json"/>
+<EmbeddedResource Include="../build/offline/films/*.mp4" LogicalName="%(Filename)%(Extension)" />
 </ItemGroup>
 </Project>

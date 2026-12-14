@@ -2,7 +2,7 @@
 
 [Watch the clock](https://oh-ai.com/oh-no-clock/) · [GitHub Pages](https://klh.github.io/oh-no-clock/) · [Threads case study](https://threads.dk/work/oh-no-clock/) · [Full source](https://github.com/klh/oh-no-clock/tree/source)
 
-The clock preloads an HD movie while showing local time for five seconds. Each unedited Midjourney film plays to the end, then the clock immediately shows the current time. The 1152 × 768 takes from upscaled 4K stills play in shuffled rounds. The player keeps two different scenes between takes in the same setting, including across shuffle rounds and catalogue refreshes. Run `node test-shuffle.mjs` to check spacing and round coverage. The web sound switch plays a synthesized shore loop. Screensavers are silent.
+The clock preloads an HD movie while showing local time for five seconds. Each unedited Midjourney film plays to the end, then the clock immediately shows the current time. The 1152 × 768 takes from upscaled 4K stills play in shuffled rounds. Each film plays once per round in random order, independent of setting or colour. At least two other films play before the same file can repeat across rounds. Run `node test-shuffle.mjs` to check spacing and round coverage. The web sound switch plays a synthesized shore loop. Screensavers are silent.
 
 ## Add films without a new installer
 
@@ -18,7 +18,7 @@ For the production web build, run `npm run build` on the source branch. This reg
 - Windows with .NET Framework 4.8 and Media Foundation — run `bash windows/build.sh` with the .NET SDK and zip. The unsigned .scr and .exe cache films under LocalAppData/OhNoClock. Use /s to run, /p HWND to preview, or /c to show configuration information.
 - Audio — install numpy and scipy, run `python3 ambient.py` with a studio directory present, then encode with `ffmpeg -i studio/shore.wav -b:a 128k site/shore.m4a`.
 
-The 1.4 archives bundle 13 films. Thirteen additional HD takes are delivered by the film feed. To recreate the original offline packages, build the parent of the 16-film catalogue commit.
+The 1.5 archives bundle 13 films for offline use and fetch the remaining films from the live catalogue. Install 1.5 to update the shuffle logic.
 
 ## Embed
 
