@@ -5,6 +5,7 @@ const saver = location.hash === '#saver' || ['1','pair'].includes(embedMode)
 body.classList.toggle('saver',saver)
 const palette = ['#e72e19','#1949ed','#00795d','#7432ca','#d52036','#006b91','#b34400']
 const theme=$('meta[name="theme-color"]'), playFilm=$('#play-film')
+video.defaultMuted=true
 video.muted=true
 video.playsInline=true
 const paper = '#fffdf6'
@@ -75,6 +76,7 @@ async function count(){
 
 function next(){
   if(phase!=='playing' && phase!=='failed') return
+  video.autoplay=false
   video.pause()
   cycle++
   count()
@@ -82,17 +84,25 @@ function next(){
 video.addEventListener('ended',next)
 video.addEventListener('error',()=>{
   if(phase==='playing') next()
-  else if(phase==='counting') phase='failed'
+  else if(['counting','starting','blocked'].includes(phase)) phase='failed'
+})
+// Native autoplay can start after Safari has rejected the initial play()
+// request. Both paths use the same video element and the same start event.
+video.addEventListener('playing',()=>{
+  if(phase!=='starting' && phase!=='blocked')return
+  playFilm.hidden=true
+  shuffle.started(selected)
+  phase='playing'
+  mirrorFrame?.()
+  body.classList.add('film')
 })
 function startFilm(){
   phase='starting'
   playFilm.hidden=true
-  video.play().then(()=>{
-    shuffle.started(selected)
-    phase='playing'
-    mirrorFrame?.()
-    body.classList.add('film')
-  }).catch(error=>{
+  video.muted=true
+  video.autoplay=true
+  video.play().catch(error=>{
+    if(phase!=='starting')return
     if(error.name==='NotAllowedError'){
       phase='blocked'
       playFilm.hidden=false
@@ -100,8 +110,10 @@ function startFilm(){
   })
 }
 playFilm.onclick=startFilm
+$('main').addEventListener('click',()=>{
+  if(phase==='blocked')startFilm()
+})
 function tick(){
-  if(phase==='playing') return
   const elapsed=performance.now()-started
   if(elapsed>=5000 && (saver || !document.hidden)){
     if(phase==='failed') return next()
@@ -115,7 +127,11 @@ function tick(){
     const ink=palette[index%palette.length], light=epoch%2===1
     const bg=light?paper:ink, fg=light?ink:paper
     theme.content=bg
-    document.documentElement.style.setProperty('--clock-edge',bg)
+    if(embedMode!=='pair'){
+      document.documentElement.style.backgroundColor=bg
+      body.style.backgroundColor=bg
+    }
+    if(phase==='playing')return
     body.style.color=fg
     body.style.setProperty('--last',part?fg:bg)
     body.style.setProperty('--bg',bg)
