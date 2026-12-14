@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Oh No Clock / Film review</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;width:min(94%,1200px);background:#faf9f5;color:#1429bf;font:16px system-ui}
+header,footer{display:flex;align-items:center;justify-content:space-between;margin:1.2em 0;gap:12px}
+h1{font-size:clamp(24px,4vw,48px);letter-spacing:-.06em;margin:0}main{display:grid;grid-template-columns:3fr 1fr;gap:20px}video{display:block;width:100%;aspect-ratio:3/2;background:#1429bf}
+button,a{color:inherit;font:inherit;cursor:pointer}button{background:none;border:1px solid;padding:8px 12px}nav button{display:block;text-align:left;width:100%;border:0;border-top:1px solid;padding:10px 6px}
+button[aria-current=true],button:hover{background:#1429bf;color:white}
+h2{font-size:.77rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 10px}h2:nth-of-type(2){margin-top:22px}
+@media(max-width:850px){main{display:block}nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}h2{grid-column:span 2}body{font-size:14px}}
+main{align-items:start}nav{max-height:76dvh;overflow:auto}video{max-height:69dvh}
+@media(max-width:850px){nav{max-height:40dvh}video{max-height:38dvh}nav button{font-size:13px}footer{gap:4px}footer button{padding:8px}}
+</style>
+<header><h1>Oh No Clock</h1><span>Film review</span></header>
+<main><section><video muted playsinline autoplay controls></video>
+<footer><a id="open">Original</a><label><input type="checkbox" id="repeat"> Loop</label><div><button id="prev" aria-label="Previous">←</button> <button id="next" aria-label="Next">→</button></div></footer></section><nav></nav></main>
+<script src="catalogue.js?v=31"></script>
+<script>
+const picks=["harbour-bow","fjord-open","kerala-wave","osaka-march","sinan-pivot"]
+const ids=[...new Set([...picks,...bundledFilms.map(f=>f.id)])].filter(id=>bundledFilms.some(f=>f.id===id))
+const v=document.querySelector('video'),nav=document.querySelector('nav'),link=document.querySelector('a')
+let current=0
+const buttons=ids.map((id,i)=>{
+ if(i===0||i===5){const h=document.createElement('h2');h.textContent=i?'Original films':'New films';nav.append(h)}
+ const b=document.createElement('button')
+ b.textContent=String(i+1).padStart(2,'0')+'　'+(/^[0-9]+$/.test(id)?'Original '+id:id[0].toUpperCase()+id.slice(1).replace('-',' '))
+ b.onclick=()=>play(i)
+ nav.append(b)
+ return b
+})
+function play(i){
+ current=(i+ids.length)%ids.length
+ buttons.forEach((b,j)=>b.setAttribute('aria-current',j===current))
+ buttons[current].scrollIntoView({block:'nearest'})
+ history.replaceState(null,'','#'+(current+1))
+ v.src=link.href='films/'+ids[current]+'.mp4'
+ link.textContent=buttons[current].textContent
+ v.play().catch(()=>{})
+}
+document.querySelector('#repeat').onchange=e=>v.loop=e.target.checked
+document.querySelector('#prev').onclick=()=>play(current-1)
+document.querySelector('#next').onclick=v.onended=()=>play(current+1)
+document.onkeydown=e=>{if(e.target!==v&&['ArrowLeft','ArrowRight'].includes(e.key))play(current+(e.key==='ArrowRight'?1:-1))}
+const start=Number(location.hash.slice(1))
+play(Number.isInteger(start)&&start>0&&start<=ids.length?start-1:0)
+</script></html>
