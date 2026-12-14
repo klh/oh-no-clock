@@ -2,7 +2,7 @@
 :root{--paper:#fffdf6;--ink:#f5321c;--edge:clamp(20px,3vw,60px)}
 body{margin:0;overflow:hidden;font:600 clamp(13px,1.15vw,24px) Arial,sans-serif;background:var(--paper);color:var(--ink)}
 video,main,#wipe,time{position:fixed;inset:0;width:100%;height:100%}
-video{object-fit:cover;background:#151515}
+video{object-fit:contain;background:#151515}
 main{background:var(--last)}
 #wipe{content:"";background:var(--bg);clip-path:var(--cut)}
 time{display:flex;align-items:center;justify-content:center;font:700 min(21.6vw,42vh)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;padding-right:.012em}

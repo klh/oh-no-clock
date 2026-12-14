@@ -4,8 +4,8 @@
 <key>CFBundleIdentifier</key><string>io.github.klh.ohnoclock</string>
 <key>CFBundleName</key><string>Oh No Clock</string>
 <key>CFBundlePackageType</key><string>BNDL</string>
-<key>CFBundleVersion</key><string>1</string>
-<key>CFBundleShortVersionString</key><string>1.0</string>
+<key>CFBundleVersion</key><string>2</string>
+<key>CFBundleShortVersionString</key><string>1.1</string>
 <key>NSPrincipalClass</key><string>OhNoClock</string>
 <key>LSMinimumSystemVersion</key><string>12.0</string>
 </dict></plist>

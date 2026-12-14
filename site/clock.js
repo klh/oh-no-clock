@@ -23,10 +23,10 @@ async function count(){
   hour=currentHour
   tick()
   if(objectURL) URL.revokeObjectURL(objectURL)
-  const url='films/'+index+'.mp4?v=3'
+  const url='films/'+index+'.mp4?v=4'
   try {
     // Local WebKit screensavers read directly from the bundle.
-    if(location.protocol==='file:') video.src=url
+    if(location.protocol==='file:') video.src=url.split('?')[0]
     else {
       const response=await fetch(url,{signal:AbortSignal.timeout(30000)})
       if(!response.ok) throw new Error('Film HTTP '+response.status)
@@ -53,9 +53,9 @@ video.addEventListener('error',()=>{
 function tick(){
   if(phase==='playing' || phase==='starting') return
   const elapsed=performance.now()-started
-  if(elapsed>=5000 && !document.hidden){
+  if(elapsed>=5000 && (saver || !document.hidden)){
     if(phase==='failed') return next()
-    if(phase==='counting' && video.readyState>=3){
+    if(phase==='counting' && video.readyState>=2){
       phase='starting'
       video.play().then(()=>{
         phase='playing'
@@ -88,7 +88,7 @@ function tick(){
 count()
 setInterval(tick,40)
 document.addEventListener('visibilitychange',()=>{
-  if(phase!=='playing') return
+  if(saver || phase!=='playing') return
   if(document.hidden) video.pause()
   else video.play().catch(next)
 })

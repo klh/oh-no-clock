@@ -66,7 +66,7 @@ class Program {
     }
 
     static Grid Stage() {
-        var video=new MediaElement {LoadedBehavior=MediaState.Manual, IsMuted=true, Stretch=Stretch.UniformToFill};
+        var video=new MediaElement {LoadedBehavior=MediaState.Manual, IsMuted=true, Stretch=Stretch.Uniform};
         var text=new TextBlock {FontFamily=new FontFamily("Arial"),FontSize=180,FontWeight=FontWeights.Bold};
         var panel=new Grid();
         var face=new Grid();
@@ -82,32 +82,44 @@ class Program {
         var inks=new[]{Color.FromRgb(245,50,28),Color.FromRgb(25,73,237),Color.FromRgb(213,32,54)};
         var white=new SolidColorBrush(Color.FromRgb(255,253,246));
         var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
-        int loaded=-1,last=-1;
+        var watch=new System.Diagnostics.Stopwatch();
+        int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1, hour=-1;
         bool playing=false, ready=false;
-        video.MediaOpened+=(s,e)=>ready=true;
-        video.MediaFailed+=(s,e)=>{ready=false;layer.Visibility=Visibility.Visible;};
-        timer.Tick+=(s,e)=>{
+        void Count() {
             var now=DateTime.Now;
-            int part=now.Second%10, cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10);
-            int index=now.Minute==0 && now.Second<10?6:cycle%6;
-            if(index!=loaded) {
-                loaded=index; ready=playing=false;
-                layer.Visibility=Visibility.Visible;
-                video.Source=new Uri(Path.Combine(folder,index+".mp4"));
-                video.Play(); video.Pause();
-            }
-            if(part>=5 && ready && !playing) {
+            index=now.Minute==0 && now.Hour!=hour && now.Second<15 ? 6 : cycle%6;
+            hour=now.Hour;
+            last=-1;
+            ready=playing=false;
+            layer.Visibility=Visibility.Visible;
+            layer.Clip=null;
+            text.Text=now.ToString("HH':'mm':'ss");
+            video.Visibility=Visibility.Hidden;
+            video.Source=new Uri(Path.Combine(folder,index+".mp4"));
+            video.Play(); video.Pause();
+            watch.Restart();
+        }
+        video.MediaOpened+=(s,e)=>ready=true;
+        video.MediaEnded+=(s,e)=>{cycle++;Count();};
+        video.MediaFailed+=(s,e)=>{ready=playing=false;layer.Visibility=Visibility.Visible;};
+        timer.Tick+=(s,e)=>{
+            if(playing) return;
+            var now=DateTime.Now;
+            int part=(int)watch.Elapsed.TotalSeconds;
+            if(part>=5 && ready) {
                 playing=true;
-                video.Position=TimeSpan.FromMilliseconds((part-5)*1000+now.Millisecond);
+                video.Visibility=Visibility.Visible;
                 video.Play();
                 layer.Visibility=Visibility.Hidden;
+                return;
             }
+            if(part>=10) {cycle++;Count();return;}
             if(last!=now.Second) {
                 last=now.Second;
                 var ink=new SolidColorBrush(inks[index%3]);
                 text.Text=now.ToString("HH':'mm':'ss");
-                text.Foreground=part%2==0?white:ink;
-                panel.Background=part%2==0?ink:white;
+                text.Foreground=now.Second%2==0?white:ink;
+                panel.Background=now.Second%2==0?ink:white;
                 layer.Background=panel.Background;
             }
             double p=part==0?1:1-Math.Pow(1-Math.Min(1,now.Millisecond/245.0),3);
@@ -119,7 +131,7 @@ class Program {
                 direction%2==0?width*p:width,direction%2==0?height:height*p));
             video.Visibility=playing?Visibility.Visible:Visibility.Hidden;
         };
-        root.Loaded+=(s,e)=>timer.Start();
+        root.Loaded+=(s,e)=>{Count();timer.Start();};
         root.Unloaded+=(s,e)=>{timer.Stop();video.Close();};
         return root;
     }
