@@ -19,3 +19,7 @@ For the production web build, run `npm run build` on the source branch. This reg
 - Audio — install numpy and scipy, run `python3 ambient.py` with a studio directory present, then encode with `ffmpeg -i studio/shore.wav -b:a 128k site/shore.m4a`.
 
 The 1.4 archives bundle 13 films. Three additional HD takes are delivered by the film feed. To recreate the original offline packages, build the parent of the 16-film catalogue commit.
+
+## Embed
+
+Open [Embed the clock](https://oh-ai.com/oh-no-clock/#embed) to copy responsive iframe HTML for landscape, portrait or both. The paired player renders one film in two sizes. Both modes are silent. Sites with a restrictive Content Security Policy need to permit https://oh-ai.com in their frame-src directive.
