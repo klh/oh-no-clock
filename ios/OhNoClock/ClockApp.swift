@@ -171,7 +171,6 @@ struct ClockScreen: View {
     private let ticker = Timer.publish(every:0.05,on:.main,in:.common).autoconnect()
     private let website = URL(string:"https://oh-ai.com/oh-no-clock/")!
     private var second: Int { Int(now.timeIntervalSince1970) }
-    private var edge: Edge { [Edge.leading,.bottom,.trailing,.top][second%4] }
     private var ink: Color { Dial.colors[show.accent] }
     private func sync() {
         UIApplication.shared.isIdleTimerDisabled = awake && phase == .active
@@ -186,8 +185,8 @@ struct ClockScreen: View {
                 prior.ignoresSafeArea()
                 ZStack {
                     (light ? Color.white : ink).ignoresSafeArea()
-                        .id(second).transition(.asymmetric(insertion:.move(edge:edge),removal:.identity))
-                }.animation(reduced ? nil : .easeInOut(duration:0.245),value:second)
+                        .id(second).transition(Dial.wipe(second))
+                }.animation(reduced ? nil : Dial.wipeTiming,value:second)
                 GeometryReader { geo in
                     ClockDigits().frame(width:geo.size.width*0.94,height:geo.size.height*0.48)
                         .position(x:geo.size.width/2,y:geo.size.height/2)

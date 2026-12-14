@@ -39,10 +39,12 @@ struct WidgetFace: View {
                             .overlay(.black.opacity(0.26))
                     }
                 }
-            }.id(entry.step).transition(.push(from: .trailing))
+            }.id(entry.step).transition(Dial.wipe(entry.step))
             ClockDigits().padding(.horizontal, 9).foregroundStyle(inverted ? ink : .white)
+                .transaction { $0.animation = nil }
         }
-        .animation(reduced ? nil : .easeInOut(duration: 0.35), value: entry.step)
+        .clipped()
+        .animation(reduced ? nil : Dial.wipeTiming, value: entry.step)
         .containerBackground(for: .widget) { Color.white }
     }
 }

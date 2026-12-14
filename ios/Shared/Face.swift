@@ -1,6 +1,13 @@
 import SwiftUI
 
 enum Dial {
+    static let wipeTiming = Animation.timingCurve(0.22, 0.7, 0.2, 1, duration: 0.245)
+
+    static func wipe(_ beat: Int) -> AnyTransition {
+        let edge: Edge = [.leading, .bottom, .trailing, .top][beat % 4]
+        return .asymmetric(insertion: .move(edge: edge), removal: .identity)
+    }
+
     static let colors = [0xe31f26, 0xfcb315, 0x1949ed, 0xa36aa5].map { n in
         Color(.sRGB, red: Double(n >> 16) / 255, green: Double((n >> 8) & 255) / 255, blue: Double(n & 255) / 255)
     }
