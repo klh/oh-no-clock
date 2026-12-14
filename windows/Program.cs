@@ -1,6 +1,6 @@
 using System;
 using System.IO;
-using System.Reflection;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Windows;
 using System.Windows.Controls;
@@ -14,25 +14,33 @@ class Program {
     struct Bounds { public int Left,Top,Right,Bottom; }
     [DllImport("user32.dll")] static extern bool GetClientRect(IntPtr h, out Bounds r);
     static HwndSource preview;
-    static readonly string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-        "OhNoClock", typeof(Program).Assembly.ManifestModule.ModuleVersionId.ToString());
-
+    static bool smoke;
+    static void Report(string message) {
+        if(smoke)File.AppendAllText("smoke.log",message+Environment.NewLine);
+    }
     [STAThread] static void Main(string[] args) {
         var mode = args.Length==0 ? "/s" : args[0].ToLowerInvariant();
         if(mode.StartsWith("/c")) {
-            MessageBox.Show("Oh No Clock uses local time and plays silently. No configuration is needed.");
+            if(MessageBox.Show("Oh No Clock by Threads. Plays silently and checks for new films. Open the project at threads.dk?", "Oh No Clock",MessageBoxButton.YesNo)==MessageBoxResult.Yes)
+                System.Diagnostics.Process.Start("https://threads.dk/work/oh-no-clock/");
             return;
         }
         var app = new Application();
-        Directory.CreateDirectory(folder);
-        foreach(var name in typeof(Program).Assembly.GetManifestResourceNames()) {
-            if(!name.EndsWith(".mp4")) continue;
-            var path = Path.Combine(folder,name);
-            using(var src=typeof(Program).Assembly.GetManifestResourceStream(name)) {
-                if(File.Exists(path) && new FileInfo(path).Length==src.Length) continue;
-                using(var output=File.Create(path)) src.CopyTo(output);
-            }
-        }
+        Library.Load();
+        smoke=mode=="/test";
+        app.Startup+=async (sender,ev)=>{
+            if(!smoke){_=Library.Monitor();return;}
+            try{
+                Library.TestDownload();
+                await Library.Refresh();
+                Report("Verified remote download and SHA-256");
+                var w=new Window { Width=800,Height=510,Content=Stage() };
+                w.Show();
+                await System.Threading.Tasks.Task.Delay(20000);
+                Report("Timeout");app.Shutdown(2);
+            }catch(Exception ex){Report(ex.ToString());app.Shutdown(3);}
+        };
+        if(smoke){app.Run();return;}
         if(mode.StartsWith("/p")) {
             if(!long.TryParse(args.Length>1?args[1]:mode.Substring(2).TrimStart(':'),out long id)) return;
             var parent=new IntPtr(id);
@@ -82,13 +90,18 @@ class Program {
         var inks=new[]{Color.FromRgb(245,50,28),Color.FromRgb(25,73,237),Color.FromRgb(213,32,54)};
         var white=new SolidColorBrush(Color.FromRgb(255,253,246));
         var timer=new DispatcherTimer {Interval=TimeSpan.FromMilliseconds(33)};
-        int[] dancers={1,2,3,4,1,3,4};
+        Film selected=null;
         var watch=new System.Diagnostics.Stopwatch();
         int cycle=(int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds()/10), index=0, last=-1, hour=-1;
         bool playing=false, ready=false;
         void Count() {
             var now=DateTime.Now;
-            index=now.Minute==0 && now.Hour!=hour && now.Second<15 ? dancers.Length-1 : cycle%(dancers.Length-1);
+            var items=Library.Current;
+            var regular=items.Where(f=>!f.hourly).ToArray();
+            index=smoke?0:cycle%regular.Length;
+            selected=regular[index];
+            if(!smoke && now.Minute==0 && now.Hour!=hour && now.Second<15)
+                selected=items.FirstOrDefault(f=>f.hourly)??selected;
             hour=now.Hour;
             last=-1;
             ready=playing=false;
@@ -96,16 +109,22 @@ class Program {
             layer.Clip=null;
             text.Text=now.ToString("HH':'mm':'ss");
             video.Visibility=Visibility.Hidden;
-            video.Source=new Uri(Path.Combine(folder,index+".mp4"));
+            video.Source=new Uri(selected.FilePath);
             video.Play(); video.Pause();
             watch.Restart();
         }
-        video.MediaOpened+=(s,e)=>ready=true;
+        video.MediaOpened+=(s,e)=>{ready=true;Report("Opened "+video.NaturalVideoWidth+"x"+video.NaturalVideoHeight);};
         video.MediaEnded+=(s,e)=>{if(playing){cycle++;Count();}};
-        video.MediaFailed+=(s,e)=>{ready=playing=false;layer.Visibility=Visibility.Visible;};
+        video.MediaFailed+=(s,e)=>{Report(e.ErrorException.ToString());if(smoke) Application.Current.Shutdown(4);ready=playing=false;layer.Visibility=Visibility.Visible;};
         timer.Tick+=(s,e)=>{
             if(playing) {
-                if(video.Position.TotalSeconds>=dancers[index]+1) {
+                if(video.Position.TotalSeconds>=selected.seconds) {
+                    if(smoke && video.NaturalVideoWidth>0) {
+                        Report("Played through "+video.Position.TotalSeconds);
+                        video.Pause();cycle++;Count();
+                        Report("Clock resumed "+text.Text);
+                        Application.Current.Shutdown(0);return;
+                    }
                     video.Pause(); cycle++; Count();
                 }
                 return;

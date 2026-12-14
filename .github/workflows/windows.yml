@@ -1,0 +1,24 @@
+name: Windows playback
+on:
+  push:
+    branches: [source]
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: windows-2022
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run both shipped Windows binaries
+        shell: pwsh
+        run: |
+          Expand-Archive site/downloads/OhNoClock-Windows.zip -DestinationPath package
+          foreach ($file in 'OhNoClock.exe','OhNoClock.scr') {
+            $info = [Diagnostics.ProcessStartInfo]::new((Resolve-Path "package/$file").Path, '/test')
+            $info.UseShellExecute = $false
+            $process = [Diagnostics.Process]::Start($info)
+            if (!$process.WaitForExit(90000)) { throw "Timeout $file" }
+            Get-Content smoke.log
+            if ($process.ExitCode -ne 0) { throw "$file failed $($process.ExitCode)" }
+          }
