@@ -97,6 +97,8 @@ class Program {
         var remaining=new System.Collections.Generic.List<Film>();
         string signature=null;
         bool playing=false, ready=false;
+        double peakPosition=0;
+        int decodedWidth=0;
         void Count() {
             var now=DateTime.Now;
             var items=Library.Current;
@@ -112,6 +114,7 @@ class Program {
             index=cycle;
             last=-1;
             ready=playing=false;
+            peakPosition=0; decodedWidth=0;
             layer.Visibility=Visibility.Visible;
             layer.Clip=null;
             text.Text=now.ToString("HH':'mm':'ss");
@@ -120,18 +123,23 @@ class Program {
             video.Play(); video.Pause();
             watch.Restart();
         }
-        video.MediaOpened+=(s,e)=>{ready=true;Report("Opened "+video.NaturalVideoWidth+"x"+video.NaturalVideoHeight);};
+        video.MediaOpened+=(s,e)=>{ready=true;decodedWidth=video.NaturalVideoWidth;Report("Opened "+video.NaturalVideoWidth+"x"+video.NaturalVideoHeight);};
         video.MediaEnded+=(s,e)=>{
             if(!playing)return;
-            bool valid=video.NaturalVideoWidth>0 && video.Position.TotalSeconds>=Math.Floor(selected.seconds) && watch.Elapsed.TotalSeconds>=selected.seconds-0.2;
-            Report("Played through "+video.Position.TotalSeconds+" at MediaEnded after "+watch.Elapsed.TotalSeconds+" seconds");
+            // WPF can reset position and dimensions when MediaEnded is raised.
+            peakPosition=Math.Max(peakPosition,video.Position.TotalSeconds);
+            bool valid=decodedWidth>0 && peakPosition>=selected.seconds-0.5 && watch.Elapsed.TotalSeconds>=selected.seconds-0.2;
+            Report("Played through "+peakPosition+" at MediaEnded after "+watch.Elapsed.TotalSeconds+" seconds");
             cycle++; Count();
             Report("Clock resumed "+text.Text);
             if(smoke)Application.Current.Shutdown(valid?0:5);
         };
         video.MediaFailed+=(s,e)=>{Report(e.ErrorException.ToString());if(smoke) Application.Current.Shutdown(4);ready=playing=false;layer.Visibility=Visibility.Visible;};
         timer.Tick+=(s,e)=>{
-            if(playing)return;
+            if(playing){
+                if(smoke)peakPosition=Math.Max(peakPosition,video.Position.TotalSeconds);
+                return;
+            }
             var now=DateTime.Now;
             int part=(int)watch.Elapsed.TotalSeconds;
             if(part>=5 && ready) {
