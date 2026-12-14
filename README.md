@@ -2,7 +2,7 @@
 
 [Watch the clock](https://oh-ai.com/oh-no-clock/) · [GitHub Pages](https://klh.github.io/oh-no-clock/) · [Threads case study](https://threads.dk/work/oh-no-clock/) · [Full source](https://github.com/klh/oh-no-clock/tree/source)
 
-The clock preloads an HD movie while showing local time for five seconds. Each unedited Midjourney film plays to the end, then the clock immediately shows the current time. The 1152 × 768 takes from upscaled 4K stills play in shuffled rounds. Each film plays once per round in random order, independent of setting or colour. At least two other films play before the same file can repeat across rounds. Run `node test-shuffle.mjs` to check spacing and round coverage. The web sound switch plays a synthesized shore loop. Screensavers are silent.
+The clock preloads an HD movie while showing local time for five seconds. Each unedited Midjourney film plays to the end, then the clock immediately shows the current time. The 1152 × 768 takes from upscaled 4K stills play in shuffled rounds. Each film plays once per round in random order, independent of setting or colour. At least two other films play before the same file can repeat across rounds. The standalone web clock remembers started films across reloads when browser storage is available. Run `node test-shuffle.mjs` to check spacing and round coverage. The web sound switch plays a synthesized shore loop. Screensavers are silent.
 
 ## Add films without a new installer
 

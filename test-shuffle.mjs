@@ -36,3 +36,20 @@ for(let i=0;i<same.length;i++){
   first.started(pick)
 }
 assert.equal(seen.size,same.length)
+let snapshot
+const storage={getItem:()=>snapshot,setItem:(_,value)=>{snapshot=value}}
+const recent=[]
+for(let i=0;i<100;i++){
+  const round=new Set()
+  for(const _ of films){
+    const player=createShuffle(storage)
+    const f=player.draw(films)
+    assert(!recent.includes(f.sha256))
+    player.started(f)
+    recent.unshift(f.sha256)
+    recent.length=2
+    round.add(f.sha256)
+  }
+  assert.equal(round.size,films.length)
+}
+console.log('100 rounds with a reload between every film passed')

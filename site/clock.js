@@ -14,7 +14,9 @@ $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split(
 let selected
 let previous = -1, animation, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
-const shuffle=createShuffle()
+let historyStore
+try{if(!saver)historyStore=window.localStorage}catch{}
+const shuffle=createShuffle(historyStore)
 const faces=[face], wipes=[$('#wipe')]
 let mirrorFrame
 if(embedMode==='pair'){
