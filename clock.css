@@ -1,13 +1,13 @@
 *{box-sizing:border-box}
 :root{--paper:#fffdf6;--ink:#f5321c;--edge:clamp(20px,3vw,60px)}
 body{margin:0;overflow:hidden;font:600 clamp(13px,1.15vw,24px) Arial,sans-serif;background:var(--paper);color:var(--ink)}
-video,main,#wipe,time{position:fixed;inset:0;width:100%;height:100%}
-video{object-fit:cover;object-position:center;background:#151515}
-video[data-scene="lake"]{object-position:82% 78%}
-video[data-scene="sea"]{object-position:68% 50%}
-video[data-scene="solo"]{object-position:56% 45%}
+video,main,#wipe,.wipe,time{position:fixed;inset:0;width:100%;height:100%}
+video,.pair canvas{object-fit:cover;object-position:center;background:#151515}
+video[data-scene="lake"],video[data-scene="lake"]~section canvas{object-position:82% 78%}
+video[data-scene="sea"],video[data-scene="sea"]~section canvas{object-position:68% 50%}
+video[data-scene="solo"],video[data-scene="solo"]~section canvas{object-position:56% 45%}
 main{background:var(--last)}
-#wipe{content:"";background:var(--bg);clip-path:var(--cut)}
+#wipe,.wipe{content:"";background:var(--bg);clip-path:var(--cut)}
 time{display:flex;align-items:center;justify-content:center;font:700 min(21.6vw,42vh)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;padding-right:.012em}
 time i{width:.125em;height:.125em;background:currentColor;border-radius:50%;box-shadow:0 .31em;margin:-.31em .068em 0 .11em}
 header,footer{position:fixed;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:1.55em;transition:opacity .2s}
@@ -40,3 +40,19 @@ footer div{min-width:0}
 output:not(:empty){position:fixed;top:calc(var(--edge) + 52px);right:var(--edge);background:#171717;color:white;padding:.7em 1em}
 @media(max-width:520px){#share span{display:none}header,footer{gap:.8em}footer>*{flex-shrink:0}footer div{flex-shrink:1}}
 @media(max-width:390px){#sound span{display:none}}
+#format,#snippet{display:block;width:100%;padding:.65em;border:1px solid #aaa;background:transparent;color:inherit;font:inherit;margin:.3em 0 1em}
+#snippet{font:13px/1.5 monospace;resize:vertical}
+#copy-code{background:#191919;color:white;padding:0 1.2em;display:inline-flex}
+#copy-status{margin-left:.5em;font-size:.85em}
+@media(max-width:680px){#embed span,#share span{display:none}header{gap:.9em}}
+@media(max-width:460px){#sound span{display:none}header{gap:.65em}}
+@media(max-width:350px){header{gap:.4em}h1{font-size:1.05em}}
+/* 48:32 landscape, one unit of transparent gutter, 18:32 portrait. */
+body.pair{background:transparent}
+.pair main,.pair video{width:calc(4800% / 67)}
+.pair section{position:fixed;inset:0 0 0 auto;width:calc(1800% / 67)}
+.pair :is(canvas,.portrait-clock,.wipe,#wipe,time){position:absolute;inset:0;width:100%;height:100%}
+.pair .portrait-clock{background:var(--last)}
+.pair.film .portrait-clock{display:none}
+.pair main time{font-size:calc(21.6vw * 48 / 67)}
+.pair section time{font-size:calc(21.6vw * 18 / 67)}

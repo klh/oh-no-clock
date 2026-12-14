@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s)
 const body = document.body, video = $('video'), face = $('time')
-const saver = location.hash === '#saver'
+const embedMode=new URLSearchParams(location.search).get('embed')
+const saver = location.hash === '#saver' || ['1','pair'].includes(embedMode)
 body.classList.toggle('saver',saver)
 const palette = ['#f5321c','#1949ed','#d52036']
 const paper = '#fffdf6'
@@ -11,6 +12,29 @@ let selected
 let previous = -1, animation, objectURL, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
 const shuffle=createShuffle()
+const faces=[face], wipes=[$('#wipe')]
+let mirrorFrame
+if(embedMode==='pair'){
+  body.classList.add('pair')
+  const portrait=document.createElement('section')
+  portrait.setAttribute('aria-hidden','true')
+  portrait.innerHTML='<canvas></canvas><div class="portrait-clock"><div class="wipe"></div><time></time></div>'
+  body.append(portrait)
+  faces.push(portrait.querySelector('time'))
+  wipes.push(portrait.querySelector('.wipe'))
+  const canvas=portrait.querySelector('canvas'), context=canvas.getContext('2d')
+  // Render the same decoded frame in both formats, with one network request.
+  mirrorFrame=()=>{
+    if(phase!=='playing')return
+    if(canvas.width!==video.videoWidth || canvas.height!==video.videoHeight){
+      canvas.width=video.videoWidth
+      canvas.height=video.videoHeight
+    }
+    context.drawImage(video,0,0)
+    if(video.requestVideoFrameCallback)video.requestVideoFrameCallback(mirrorFrame)
+    else requestAnimationFrame(mirrorFrame)
+  }
+}
 
 async function count(){
   body.classList.remove('film')
@@ -66,6 +90,7 @@ function tick(){
       video.play().then(()=>{
         shuffle.started(selected)
         phase='playing'
+        mirrorFrame?.()
         body.classList.add('film')
       }).catch(()=>{phase='failed'})
       return
@@ -81,14 +106,16 @@ function tick(){
     body.style.setProperty('--last',part?fg:bg)
     body.style.setProperty('--bg',bg)
     const value=now.toTimeString().slice(0,8)
-    face.dateTime=value
-    face.innerHTML=value.replaceAll(':','<i></i>')
+    for(const clock of faces){
+      clock.dateTime=value
+      clock.innerHTML=value.replaceAll(':','<i></i>')
+    }
     $('#date').textContent=calendar.format(now)
-    animation?.cancel()
+    animation?.forEach(effect=>effect.cancel())
     if(part>0 && !reduced.matches){
       const cut=['0 100% 0 0','100% 0 0 0','0 0 0 100%','0 0 100% 0'][(part-1+2*(cycle%2))%4]
-      animation=$('#wipe').animate([{clipPath:'inset('+cut+')'},{clipPath:'inset(0)'}],
-        {duration:245,easing:'cubic-bezier(.22,.7,.2,1)',delay:-now.getMilliseconds()})
+      animation=wipes.map(wipe=>wipe.animate([{clipPath:'inset('+cut+')'},{clipPath:'inset(0)'}],
+        {duration:245,easing:'cubic-bezier(.22,.7,.2,1)',delay:-now.getMilliseconds()}))
     }
   }
 }
@@ -107,7 +134,7 @@ sound.onclick=async()=>{
   sound.setAttribute('aria-pressed',String(!audio.paused))
   $('#sound span').textContent=audio.paused?'Sound off':'Sound on'
 }
-$('#download').onclick=()=>$('dialog').showModal()
+$('#download').onclick=()=>$('#screensavers').showModal()
 $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
 if(!document.fullscreenEnabled) $('#full').style.display='none'
 let timer
@@ -118,7 +145,7 @@ function active(){
 }
 for(const type of ['pointermove','pointerdown','keydown']) addEventListener(type,active)
 active()
-if(location.hash==='#screensavers') $('dialog').showModal()
+if(location.hash==='#screensavers') $('#screensavers').showModal()
 const shareUrl=document.querySelector('link[rel=canonical]').href
 let notice
 $('#share').onclick=async()=>{
@@ -133,3 +160,28 @@ $('#share').onclick=async()=>{
     notice=setTimeout(()=>$('output').textContent='',2400)
   } catch {prompt('Copy this link',shareUrl)}
 }
+
+const format=$('#format'), snippet=$('#snippet'), statusText=$('#copy-status')
+function renderSnippet(){
+  const pair=format.value==='pair'
+  const ratio={landscape:'3/2',portrait:'9/16',pair:'67/32'}[format.value]
+  snippet.value='<iframe title="Oh No Clock" src="'+shareUrl+'?embed='+(pair?'pair':'1')+'" style="display:block;width:100%;aspect-ratio:'+ratio+';border:0" allow="autoplay" loading="lazy"></iframe>'
+  statusText.textContent=''
+}
+format.onchange=renderSnippet
+snippet.onclick=()=>snippet.select()
+$('#copy-code').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(snippet.value)
+    statusText.textContent='Copied'
+  }catch{
+    snippet.focus()
+    snippet.select()
+    statusText.textContent='Copy the selected HTML'
+  }
+}
+$('#embed').onclick=()=>{
+  renderSnippet()
+  $('#embed-dialog').showModal()
+}
+if(!saver && location.hash==='#embed')$('#embed').click()
