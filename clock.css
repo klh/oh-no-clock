@@ -1,0 +1,33 @@
+*{box-sizing:border-box}
+:root{--paper:#fffdf6;--ink:#f5321c;--edge:clamp(20px,3vw,60px)}
+body{margin:0;overflow:hidden;font:600 clamp(13px,1.15vw,24px) Arial,sans-serif;background:var(--paper);color:var(--ink)}
+video,main,#wipe,time{position:fixed;inset:0;width:100%;height:100%}
+video{object-fit:cover;background:#151515}
+main{background:var(--last)}
+#wipe{content:"";background:var(--bg);clip-path:var(--cut)}
+time{display:flex;align-items:center;justify-content:center;font:700 min(23vw,42vh)/1 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.069em;font-variant-numeric:tabular-nums;padding-right:.069em}
+time i{width:.125em;height:.125em;background:currentColor;border-radius:50%;box-shadow:0 .31em;margin:-.31em .068em 0 .11em}
+header,footer{position:fixed;left:var(--edge);right:var(--edge);display:flex;align-items:center;gap:1.55em;transition:opacity .2s}
+header{top:max(env(safe-area-inset-top),var(--edge))}
+footer{bottom:max(env(safe-area-inset-bottom),var(--edge))}
+h1,button,footer div{display:flex;align-items:center;gap:.55em}
+h1{font-size:1.45em;letter-spacing:-.065em;font-weight:900;margin:0 auto 0 0;gap:.38em}
+.mark{width:1.62em;height:1.62em;background:currentColor;mask:url(mark.svg) center/contain}
+button{color:inherit;font:inherit;border:0;background:none;padding:0;min-height:44px;cursor:pointer;letter-spacing:-.03em}
+svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.8}
+#full svg{width:1.75em;height:1.75em}
+#date{opacity:.82;font-weight:400}
+#download{margin-left:auto}
+button:hover,a:hover{opacity:.65}
+dialog{border:none;background:var(--paper);color:#171717;padding:2em;width:min(92vw,440px);font:500 16px/1.45 Arial}
+dialog::backdrop{background:#0007}
+form{float:right}form button{font-size:32px}
+h2{font-size:30px;letter-spacing:-.05em;margin:0}
+a{display:block;color:#ce2310;font-weight:bold;margin-top:1.8em}
+.film main,.saver header,.saver footer{display:none}
+.film header,.film footer{color:white;text-shadow:0 1px 5px #000;filter:drop-shadow(0 1px 3px #0007)}
+.film:not(.active) :is(header,footer):not(:focus-within),:fullscreen body:not(.active) :is(header,footer):not(:focus-within){opacity:0}
+:fullscreen body:not(.active){cursor:none}
+@media(max-width:650px){#date{display:none}header,footer{gap:1em}h1{font-size:1.2em}}
+@media(max-aspect-ratio: 5/4){video{object-fit:contain}}
+@media(max-width:350px){#sound span{display:none}}

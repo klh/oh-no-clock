@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Oh No Clock</title>
+<meta name="description" content="Five seconds of time. Five seconds of dance. A local clock with original AI dance films and the sound of the shore.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="clock.css">
+</head><body>
+<video muted playsinline preload="auto" aria-label="Contemporary dance film"></video>
+<main><div id="wipe"></div><time></time></main>
+<header>
+<h1><span class="mark"></span>OH NO CLOCK</h1>
+<button id="sound" aria-pressed="false" title="Ambient shore sound"><svg viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-16v20m4-15v10m4-13v16m4-10v4"/></svg><span>Sound off</span></button>
+<button id="full" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<footer>
+<div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></svg><span id="city"></span></div>
+<span id="date"></span>
+<button id="download"><svg viewBox="0 0 24 24"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>Screensavers</button>
+</footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form>
+<h2>Screensavers</h2>
+<p>Six dance films and an hourly remix. Plays offline, in silence.</p>
+<a download href="downloads/OhNoClock-macOS.zip">macOS · Intel & Apple silicon ↓</a>
+<p>Unzip and open the .saver file. This build is not notarized. macOS may block installation.</p>
+<a download href="downloads/OhNoClock-Windows.zip">Windows · .NET 4.8 ↓</a>
+<p>Unzip to a permanent folder. Right-click the unsigned .scr file and choose Install.</p>
+</dialog>
+<audio loop preload="none" src="shore.m4a"></audio><script src="clock.js"></script>
+</body></html>
