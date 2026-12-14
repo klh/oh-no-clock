@@ -3,13 +3,16 @@ const body = document.body, video = $('video'), face = $('time')
 const embedMode=new URLSearchParams(location.search).get('embed')
 const saver = location.hash === '#saver' || ['1','pair'].includes(embedMode)
 body.classList.toggle('saver',saver)
-const palette = ['#f5321c','#1949ed','#d52036']
+const palette = ['#e72e19','#1949ed','#00795d','#7432ca','#d52036','#006b91','#b34400']
+const theme=$('meta[name="theme-color"]'), playFilm=$('#play-film')
+video.muted=true
+video.playsInline=true
 const paper = '#fffdf6'
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const calendar = new Intl.DateTimeFormat('en-GB',{weekday:'short',day:'numeric',month:'short'})
 $('#city').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone.split('/').pop().replaceAll('_',' ')
 let selected
-let previous = -1, animation, objectURL, phase, started, index, firstSecond
+let previous = -1, animation, phase, started, index, firstSecond
 let cycle = Math.floor(Date.now()/10000)
 const shuffle=createShuffle()
 const faces=[face], wipes=[$('#wipe')]
@@ -47,7 +50,7 @@ async function count(){
   video.dataset.scene=selected.scene
   index=cycle
   tick()
-  if(objectURL) URL.revokeObjectURL(objectURL)
+  playFilm.hidden=true
   try {
     if(location.protocol==='file:'){
       if(isLocal(selected)) video.src='films/'+selected.id+'.mp4'
@@ -57,8 +60,8 @@ async function count(){
         video.src='data:video/mp4;base64,'+data
       }
     } else {
-      objectURL=URL.createObjectURL(await fetchFilm(selected))
-      video.src=objectURL
+      // Let mobile Safari request byte ranges and decide how much to preload.
+      video.src='films/'+selected.id+'.mp4?v='+selected.sha256
     }
     video.load()
     phase='counting'
@@ -79,29 +82,38 @@ video.addEventListener('error',()=>{
   if(phase==='playing') next()
   else if(phase==='counting') phase='failed'
 })
+function startFilm(){
+  phase='starting'
+  playFilm.hidden=true
+  video.play().then(()=>{
+    shuffle.started(selected)
+    phase='playing'
+    mirrorFrame?.()
+    body.classList.add('film')
+  }).catch(error=>{
+    if(error.name==='NotAllowedError'){
+      phase='blocked'
+      playFilm.hidden=false
+    }else phase='failed'
+  })
+}
+playFilm.onclick=startFilm
 function tick(){
   if(phase==='playing') return
-  if(phase==='starting') return
   const elapsed=performance.now()-started
   if(elapsed>=5000 && (saver || !document.hidden)){
     if(phase==='failed') return next()
-    if(phase==='counting' && video.readyState>=2){
-      phase='starting'
-      video.play().then(()=>{
-        shuffle.started(selected)
-        phase='playing'
-        mirrorFrame?.()
-        body.classList.add('film')
-      }).catch(()=>{phase='failed'})
-      return
-    }
+    // iOS may defer the first decoded frame until play() is requested.
+    if(phase==='counting') startFilm()
   }
   const now=new Date(), epoch=Math.floor(+now/1000)
   if(epoch!==previous){
     const part=Math.max(0,epoch-firstSecond)
     previous=epoch
-    const ink=palette[index%3], light=epoch%2===1
+    const ink=palette[index%palette.length], light=epoch%2===1
     const bg=light?paper:ink, fg=light?ink:paper
+    theme.content=bg
+    document.documentElement.style.setProperty('--clock-edge',bg)
     body.style.color=fg
     body.style.setProperty('--last',part?fg:bg)
     body.style.setProperty('--bg',bg)
