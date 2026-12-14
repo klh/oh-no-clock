@@ -118,16 +118,17 @@ function active(){
 for(const type of ['pointermove','pointerdown','keydown']) addEventListener(type,active)
 active()
 if(location.hash==='#screensavers') $('dialog').showModal()
+const shareUrl=document.querySelector('link[rel=canonical]').href
 let notice
 $('#share').onclick=async()=>{
   if(navigator.share){
-    try {return await navigator.share({title:'Oh No Clock',url:home})}
+    try {return await navigator.share({title:'Oh No Clock',url:shareUrl})}
     catch(e){if(e.name==='AbortError')return}
   }
   try {
-    await navigator.clipboard.writeText(home)
+    await navigator.clipboard.writeText(shareUrl)
     $('output').textContent='Link copied'
     clearTimeout(notice)
     notice=setTimeout(()=>$('output').textContent='',2400)
-  } catch {prompt('Copy this link',home)}
+  } catch {prompt('Copy this link',shareUrl)}
 }
