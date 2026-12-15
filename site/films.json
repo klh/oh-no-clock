@@ -42,6 +42,18 @@
     "sha256": "02ba7621a2810cb028bb7174f4b09db5e56597d53dede8c961974646910ca95d"
   },
   {
+    "id": "havana-turn",
+    "seconds": 5.208333,
+    "scene": "havana",
+    "sha256": "2b5d2c74d88331a8e0ceb0783c031ccdda0a3dbb7d70a415d3f1be5b5eb3867f"
+  },
+  {
+    "id": "jaipur-step",
+    "seconds": 5.208333,
+    "scene": "jaipur",
+    "sha256": "43cf96c8b4cdd7e5596f502ca35202b1868bf8aa4ac234133bd3f94b8816aa28"
+  },
+  {
     "id": "kerala-wave",
     "seconds": 5.208333,
     "scene": "kerala",
@@ -82,6 +94,12 @@
     "seconds": 5.208333,
     "scene": "lake",
     "sha256": "f5670094d46c98b9f4c53f7c68443f286bd14e757390d81c03e551d703325a43"
+  },
+  {
+    "id": "lisbon-shuffle",
+    "seconds": 5.208333,
+    "scene": "lisbon",
+    "sha256": "9acb9ac08f49e2ae401aa389011f3d5ed18a50aeab1107c81b5149aa5993bd2e"
   },
   {
     "id": "mist-arch",
@@ -184,5 +202,23 @@
     "seconds": 5.208333,
     "scene": "solo",
     "sha256": "c407314e11c36787f98266d6194880b6a89b1cb49b2b7d338c11b7053d1df83f"
+  },
+  {
+    "id": "steppe-skip",
+    "seconds": 5.208333,
+    "scene": "steppe",
+    "sha256": "ddcebd626b4a11e8eabba1208b2f502c33c30561cae8fa9ba2e2ce6692097645"
+  },
+  {
+    "id": "taipei-sway",
+    "seconds": 5.208333,
+    "scene": "taipei",
+    "sha256": "fc2d055f18fa15e5f9fa5b3586af324fb72a8aac4eea55f4ca0f52a05a2b09c2"
+  },
+  {
+    "id": "tunis-hop",
+    "seconds": 5.208333,
+    "scene": "tunis",
+    "sha256": "60bbe76a7905e4a38acf80f34b0b64a698fe6aa08a34e3f2f1043a19b502d871"
   }
 ]
