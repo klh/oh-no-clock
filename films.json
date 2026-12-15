@@ -30,6 +30,12 @@
     "sha256": "21726a48ec8c15d0396f4c02eda6f3ae5ef151f1834a07a2a1f0626c5bc7a397"
   },
   {
+    "id": "buenosaires-tango",
+    "seconds": 5.208333,
+    "scene": "buenosaires",
+    "sha256": "0eddcb262fe6f3058baa41a4206dc70a7d80536ff67a43aa5b0643af27037a4c"
+  },
+  {
     "id": "fjord-open",
     "seconds": 5.208333,
     "scene": "fjord",
@@ -148,6 +154,12 @@
     "seconds": 5.208333,
     "scene": "osaka",
     "sha256": "39afee6f200471f4456d68d666c8ce4a893c2eba6315e2d1d3d351ada25d317e"
+  },
+  {
+    "id": "reykjavik-pivot",
+    "seconds": 5.208333,
+    "scene": "reykjavik",
+    "sha256": "65c39c24403e8fcddf254861e440ea88857f9149142a1e4123e263370c00dc5b"
   },
   {
     "id": "sea-bow",
